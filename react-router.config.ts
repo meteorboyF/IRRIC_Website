@@ -11,6 +11,7 @@ const routes = [
 	'/about/people/',
 	'/projects/',
 	...projects.map((project) => `/projects/${project.slug}/`),
+	'/publications/',
 	'/programmes/',
 	'/careers/',
 	...vacancies.map((vacancy) => `/careers/${vacancy.slug}/`),

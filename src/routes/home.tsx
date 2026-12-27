@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
-import { centres } from '../data/about';
 import { partners } from '../data/partners';
+import { publications } from '../data/publications';
+import { themes } from '../data/themes';
 import { press } from '../data/press';
 import { projectBySlug, projects } from '../data/projects';
 import { formatDeadline, openVacancies } from '../data/vacancies';
@@ -8,6 +9,7 @@ import { CentresShowcase } from '../components/CentresShowcase';
 import { CtaBand } from '../components/CtaBand';
 import { HeroShowcase } from '../components/HeroShowcase';
 import { Icon, type IconName } from '../components/Icon';
+import { PaperConstellation } from '../components/PaperConstellation';
 import { PartnerLogo } from '../components/PartnerLogo';
 import { PhotoMosaic, type MosaicItem } from '../components/PhotoMosaic';
 import { ProjectCard } from '../components/ProjectCard';
@@ -108,9 +110,9 @@ export default function Home() {
 				<dl className="container-page grid grid-cols-2 gap-y-8 py-14 lg:grid-cols-4">
 					{[
 						{ value: research, label: 'research and innovation projects' },
+						{ value: publications.length, label: 'papers, book chapters and preprints' },
 						{ value: hackathons, label: 'Harvard HSIL Hackathons hosted as Bangladesh’s hub' },
-						{ value: agreements, label: 'signed partnership agreements' },
-						{ value: centres.length, label: 'labs and centres under one institute' }
+						{ value: agreements, label: 'signed partnership agreements' }
 					].map((item, index) => (
 						<div key={item.label} className={`flex flex-col border-ocean-700/15 px-3 sm:px-6 ${index > 0 ? 'border-l' : ''} ${index === 2 ? 'max-lg:border-l-0' : ''}`}>
 							<dt className="mt-2 max-w-[14rem] text-[0.9375rem] leading-snug text-ink-600">{item.label}</dt>
@@ -142,6 +144,42 @@ export default function Home() {
 							</Reveal>
 						))}
 					</ul>
+				</div>
+			</section>
+
+			{/* ---------- publications by theme ---------- */}
+			<section className="on-dark surface-deep relative overflow-hidden" aria-labelledby="research-heading">
+				<PaperConstellation className="absolute inset-x-0 top-0 h-[22rem] lg:inset-y-0 lg:right-auto lg:h-auto lg:w-[52%]" />
+				<div className="container-page relative grid pt-[23rem] pb-20 lg:grid-cols-2 lg:gap-16 lg:py-28">
+					<div className="lg:col-start-2">
+						<h2 id="research-heading" className="text-[clamp(2rem,4.2vw,3.25rem)] text-balance text-white">
+							{publications.length} papers across six research themes
+						</h2>
+						<p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">Each point is one paper by Prof. Khondaker A. Mamun and co-authors, from early research to today’s work at AIMS Lab and IRIIC.</p>
+						<ul className="mt-8 border-t border-white/15">
+							{themes.map((theme) => (
+								<li key={theme.id} className="border-b border-white/15">
+									<Link to={`${NAV.publications.to}?theme=${theme.id}`} className="group flex items-baseline justify-between gap-6 py-3.5">
+										<span>
+											<span className="flex items-center gap-3 font-display text-xl font-semibold text-white group-hover:text-ember-300">
+												<span className={`theme-dot theme-${theme.id}`} aria-hidden="true" />
+												{theme.label}
+											</span>
+											<span className="block pl-6 text-[0.9375rem] text-white/70">{theme.detail}</span>
+										</span>
+										<span className="font-display text-xl font-semibold text-white/85 tabular-nums">
+											{publications.filter((item) => item.theme === theme.id).length}
+											<span className="sr-only"> papers</span>
+										</span>
+									</Link>
+								</li>
+							))}
+						</ul>
+						<Link to={NAV.publications.to} className="btn btn-ghost-dark mt-9">
+							{NAV.publications.label}
+							<Icon name="arrow-right" className="h-4 w-4" />
+						</Link>
+					</div>
 				</div>
 			</section>
 

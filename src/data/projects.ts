@@ -10,6 +10,8 @@ import type { ImageRef, Project } from './types.ts';
  */
 
 const WEB = 'https://iriic.uiu.ac.bd';
+/** Prof. Mamun's curriculum vitae (2026), "Research and Development Projects" and "Research Grants". */
+const CV = 'Prof. Khondaker A. Mamun, curriculum vitae (2026)';
 const FB = 'https://www.facebook.com/profile.php?id=61555389324566';
 
 /** Cover image; screenshots and diagrams are shown whole. */
@@ -25,6 +27,8 @@ export const projects: Project[] = [
 		title: 'CMED',
 		tagline: 'Cloud-based health monitoring for rural communities, now CMED Health',
 		type: 'Research and innovation',
+		theme: 'health',
+		funding: [{ funder: 'DBS–NUS Social Venture Challenge Asia', year: 2018 }, { funder: 'ICT Division, Government of Bangladesh', year: 2016 }],
 		status: 'Commercialised',
 		areas: ['Artificial intelligence', 'Internet of Things', 'Generative AI'],
 		sortKey: 0,
@@ -64,6 +68,8 @@ export const projects: Project[] = [
 		title: 'SmartEndo',
 		tagline: 'AI-assisted screening for early endometriosis risk',
 		type: 'Research and innovation',
+		theme: 'health',
+		funding: [{ funder: 'Incepta Pharmaceuticals and the Endometriosis-Adenomyosis Society of Bangladesh', year: 2023 }],
 		status: null,
 		areas: ['Artificial intelligence', 'Internet of Things'],
 		sortKey: 0,
@@ -99,6 +105,8 @@ export const projects: Project[] = [
 		title: 'SuSastho.AI',
 		tagline: 'A Bangla medical chatbot for adolescent health',
 		type: 'Research and innovation',
+		theme: 'language',
+		funding: [{ funder: 'Institute of Advanced Research, UIU', year: 2025 }, { funder: 'Bill & Melinda Gates Foundation', year: 2023 }, { funder: 'International Development Research Centre (IDRC), Canada', year: 2023 }],
 		status: null,
 		areas: ['Artificial intelligence', 'Generative AI', 'Internet of Things'],
 		sortKey: 0,
@@ -108,7 +116,7 @@ export const projects: Project[] = [
 			'Confidential Bangla chatbot for sexual and reproductive health, rights and mental health questions.',
 			'Education, screening and referral features in one app.',
 			'Validated for clinical, cultural and inclusion considerations.',
-			'Funded by the Bill & Melinda Gates Foundation.'
+			'Funded by the Bill & Melinda Gates Foundation and Canada’s International Development Research Centre.'
 		],
 		partners: ['Bill & Melinda Gates Foundation (funding)', 'CMED Health'],
 		outcomes: [
@@ -137,6 +145,8 @@ export const projects: Project[] = [
 		title: 'AIMScribe',
 		tagline: 'Turning Bangla doctor–patient conversations into clinical records',
 		type: 'Research and innovation',
+		theme: 'language',
+		funding: [{ funder: 'HEAT project, Government of Bangladesh and the World Bank', year: 2025 }, { funder: 'Institute of Advanced Research, UIU', year: 2022 }],
 		status: 'Ongoing',
 		areas: ['Artificial intelligence', 'Generative AI', 'Internet of Things'],
 		sortKey: 0,
@@ -167,6 +177,7 @@ export const projects: Project[] = [
 		title: 'SmartAMR',
 		tagline: 'AI to cut prescription errors and antimicrobial resistance',
 		type: 'Research and innovation',
+		theme: 'health',
 		status: 'Ongoing',
 		areas: ['Artificial intelligence'],
 		sortKey: 0,
@@ -188,6 +199,8 @@ export const projects: Project[] = [
 		title: 'MindWave Analytics',
 		tagline: 'Neuromarketing with brain–computer interfaces',
 		type: 'Research and innovation',
+		theme: 'neuro',
+		funding: [{ funder: 'Institute of Advanced Research, UIU', year: 2025 }, { funder: 'Institute of Advanced Research, UIU', year: 2019 }],
 		status: null,
 		areas: ['Brain–computer interface', 'Artificial intelligence'],
 		sortKey: 0,
@@ -196,7 +209,8 @@ export const projects: Project[] = [
 		highlights: [
 			'Records EEG signals with brain–computer interface hardware.',
 			'Predicts consumer responses to marketing stimuli.',
-			'Designed as a cost-efficient, customisable service for Bangladeshi businesses.'
+			'Designed as a cost-efficient, customisable service for Bangladeshi businesses.',
+			'Being prepared for commercial release.'
 		],
 		partners: ['Imperial College London', 'Penn State', 'University of Toronto', 'Institute of Business Administration, University of Dhaka', 'CMED Health', 'ICT Division, Government of Bangladesh'],
 		outcomes: [
@@ -220,6 +234,8 @@ export const projects: Project[] = [
 		title: 'AI Reception',
 		tagline: 'A Bengali-speaking reception assistant',
 		type: 'Research and innovation',
+		theme: 'language',
+		funding: [{ funder: 'Institute of Advanced Research, UIU', year: 2023 }, { funder: 'ICT Division, Government of Bangladesh', year: 2019 }],
 		status: null,
 		areas: ['Generative AI', 'Robotics and automation', 'Artificial intelligence'],
 		sortKey: 0,
@@ -229,7 +245,8 @@ export const projects: Project[] = [
 			'Face detection and recognition that remembers returning visitors.',
 			'Bengali speech recognition for spoken queries.',
 			'Bengali text-to-speech for spoken replies.',
-			'Related work produced AIMS TALK, a Bangla call-centre system with speaker authentication.'
+			'Related work produced AIMS TALK, a Bangla call-centre system with speaker authentication.',
+			'Being prepared for commercial release.'
 		],
 		partners: ['University of Liberal Arts Bangladesh', 'North South University', 'ICT Division, Government of Bangladesh'],
 		outcomes: [
@@ -250,6 +267,8 @@ export const projects: Project[] = [
 		title: 'Deep Depression',
 		tagline: 'EEG biomarkers to support depression diagnosis',
 		type: 'Research and innovation',
+		theme: 'neuro',
+		funding: [{ funder: 'Institute of Advanced Research, UIU', year: 2021 }],
 		status: null,
 		areas: ['Brain–computer interface', 'Artificial intelligence'],
 		sortKey: 0,
@@ -283,6 +302,8 @@ export const projects: Project[] = [
 		title: 'Virtual Eye Doc',
 		tagline: 'Eye screening that trained volunteers can run in villages',
 		type: 'Research and innovation',
+		theme: 'health',
+		funding: [{ funder: 'ICT Division, Government of Bangladesh', year: 2019 }],
 		status: null,
 		areas: ['Artificial intelligence'],
 		sortKey: 0,
@@ -311,6 +332,8 @@ export const projects: Project[] = [
 		title: 'Bolte Chai',
 		tagline: 'A communication app for non-verbal autistic children',
 		type: 'Research and innovation',
+		theme: 'assistive',
+		funding: [{ funder: 'ICT Division, Government of Bangladesh', year: 2019 }, { funder: 'ICT Division, Government of Bangladesh', year: 2016 }],
 		status: null,
 		sortKey: 0,
 		summary:
@@ -341,6 +364,8 @@ export const projects: Project[] = [
 		title: 'Autism Barta',
 		tagline: 'Community screening for early signs of autism',
 		type: 'Research and innovation',
+		theme: 'assistive',
+		funding: [{ funder: 'a2i, Prime Minister’s Office', year: 2016 }],
 		status: null,
 		sortKey: 0,
 		summary:
@@ -372,6 +397,8 @@ export const projects: Project[] = [
 		title: 'PVDoctor',
 		tagline: 'Parkinson’s screening from a smartphone recording',
 		type: 'Research and innovation',
+		theme: 'health',
+		funding: [{ funder: 'ICT Division, Government of Bangladesh', year: 2017 }],
 		status: null,
 		areas: ['Artificial intelligence'],
 		sortKey: 0,
@@ -401,6 +428,8 @@ export const projects: Project[] = [
 		title: 'Focus Mind',
 		tagline: 'Neurofeedback to help students learn',
 		type: 'Research and innovation',
+		theme: 'neuro',
+		funding: [{ funder: 'ICT Division, Government of Bangladesh', year: 2020 }],
 		status: null,
 		areas: ['Brain–computer interface', 'Artificial intelligence', 'Internet of Things'],
 		sortKey: 0,
@@ -432,6 +461,8 @@ export const projects: Project[] = [
 		title: 'Concentrate Today',
 		tagline: 'Real-time neurofeedback for sustained attention',
 		type: 'Research and innovation',
+		theme: 'neuro',
+		funding: [{ funder: 'Institute of Advanced Research, UIU', year: 2025 }],
 		status: null,
 		areas: ['Brain–computer interface', 'Artificial intelligence'],
 		sortKey: 0,
@@ -457,6 +488,8 @@ export const projects: Project[] = [
 		title: 'Symptom Checker',
 		tagline: 'Helping patients decide between a pharmacy and a doctor',
 		type: 'Research and innovation',
+		theme: 'health',
+		funding: [{ funder: 'Institute of Advanced Research, UIU', year: 2025 }, { funder: 'Institute of Advanced Research, UIU', year: 2023 }],
 		status: null,
 		areas: ['Artificial intelligence', 'Internet of Things'],
 		sortKey: 0,
@@ -480,6 +513,8 @@ export const projects: Project[] = [
 		title: 'Prescription Audit System',
 		tagline: 'Automated checks for prescription errors',
 		type: 'Research and innovation',
+		theme: 'health',
+		funding: [{ funder: 'HEAT project, Government of Bangladesh and the World Bank', year: 2025 }, { funder: 'Institute of Advanced Research, UIU', year: 2023 }],
 		status: null,
 		areas: ['Artificial intelligence', 'Generative AI'],
 		sortKey: 0,
@@ -506,6 +541,8 @@ export const projects: Project[] = [
 		title: 'iCRP',
 		tagline: 'Early warning for heart attack and stroke risk',
 		type: 'Research and innovation',
+		theme: 'health',
+		funding: [{ funder: 'Institute of Advanced Research, UIU', year: 2023 }],
 		status: null,
 		areas: ['Artificial intelligence', 'Generative AI', 'Internet of Things'],
 		sortKey: 0,
@@ -527,6 +564,8 @@ export const projects: Project[] = [
 		title: 'CKD',
 		tagline: 'Predicting chronic kidney disease before it advances',
 		type: 'Research and innovation',
+		theme: 'health',
+		funding: [{ funder: 'Institute of Advanced Research, UIU', year: 2023 }],
 		status: null,
 		areas: ['Artificial intelligence', 'Internet of Things'],
 		sortKey: 0,
@@ -548,6 +587,8 @@ export const projects: Project[] = [
 		title: 'Cog-i',
 		tagline: 'Screening and support for Alzheimer’s disease',
 		type: 'Research and innovation',
+		theme: 'assistive',
+		funding: [{ funder: 'ICT Division, Government of Bangladesh', year: 2019 }],
 		status: null,
 		areas: ['Artificial intelligence'],
 		sortKey: 0,
@@ -571,6 +612,8 @@ export const projects: Project[] = [
 		title: 'CanAware',
 		tagline: 'Cancer awareness, screening and referral',
 		type: 'Research and innovation',
+		theme: 'health',
+		funding: [{ funder: 'ICT Division, Government of Bangladesh', year: 2019 }],
 		status: null,
 		areas: ['Artificial intelligence'],
 		sortKey: 0,
@@ -591,6 +634,7 @@ export const projects: Project[] = [
 		title: 'Access Teledentistry',
 		tagline: 'Remote oral health screening and referral',
 		type: 'Research and innovation',
+		theme: 'health',
 		status: null,
 		areas: ['Artificial intelligence'],
 		sortKey: 0,
@@ -610,6 +654,8 @@ export const projects: Project[] = [
 		title: 'Virtual Hospital',
 		tagline: 'Home health monitoring and referral over IoT',
 		type: 'Research and innovation',
+		theme: 'health',
+		funding: [{ funder: 'Institute of Advanced Research, UIU', year: 2023 }],
 		status: null,
 		areas: ['Artificial intelligence', 'Internet of Things'],
 		sortKey: 0,
@@ -631,6 +677,8 @@ export const projects: Project[] = [
 		title: 'i Power',
 		tagline: 'Forecasting and optimising electricity demand',
 		type: 'Research and innovation',
+		theme: 'society',
+		funding: [{ funder: 'ICT Division, Government of Bangladesh', year: 2022 }],
 		status: null,
 		areas: ['Artificial intelligence'],
 		sortKey: 0,
@@ -652,6 +700,8 @@ export const projects: Project[] = [
 		title: 'What’s Next',
 		tagline: 'Study guidance for students after HSC',
 		type: 'Research and innovation',
+		theme: 'society',
+		funding: [{ funder: 'ICT Division, Government of Bangladesh', year: 2018 }],
 		status: null,
 		areas: ['Artificial intelligence', 'Robotics and automation'],
 		sortKey: 0,
@@ -675,11 +725,13 @@ export const projects: Project[] = [
 		title: 'Intelligent General Practitioner (iGP) model',
 		tagline: 'AI-supported primary care led by community health workers',
 		type: 'Research and innovation',
+		theme: 'population',
 		status: null,
 		sortKey: 0,
 		summary:
 			'The iGP model is a people-centred approach to primary care in low- and middle-income countries: community health workers, supported by AI and connected diagnostic tools, provide screening, risk assessment and referral at the doorstep. It draws on IRIIC’s and CMED Health’s work in Bangladesh and has been presented internationally.',
 		highlights: [
+			'Deployed in more than 100 locations in Bangladesh and India, reaching over 4 million people.',
 			'Workshop on AI and digital tools for primary care at the Second International Conference on Primary Health Care, Addis Ababa, 7 October 2025.',
 			'Featured in the health compendium of AI Impact Casebooks at the India AI Impact Summit 2026.',
 			'Selected as a case study for a flash presentation at the Third Meeting of the Global Initiative on AI for Health, Hangzhou, 16–18 September 2026.'
@@ -687,6 +739,204 @@ export const projects: Project[] = [
 		partners: ['CMED Health'],
 		links: [{ label: 'IRIIC on Facebook', url: FB }],
 		sources: [`${FB} (Addis Ababa, India AI Impact Summit and GI-AI4H posts)`]
+	},
+
+	{
+		slug: 'screen4splds',
+		title: 'Screen4SpLDs',
+		tagline: 'Pre-screening for specific learning disabilities in children',
+		type: 'Research and innovation',
+		theme: 'assistive',
+		funding: [{ funder: 'Ulster University and EPSRC, UK', year: 2024 }],
+		status: null,
+		sortKey: 0,
+		summary:
+			'Specific learning disabilities are easiest to support when they are noticed early. Screen4SpLDs is developing an automated pre-screening tool for children, in a collaboration with Ulster University funded by the UK’s Engineering and Physical Sciences Research Council.',
+		highlights: ['Automated pre-screening designed for children.', 'Joint research between UIU and Ulster University.'],
+		partners: ['Ulster University', 'Engineering and Physical Sciences Research Council (EPSRC), UK'],
+		links: [],
+		sources: [CV]
+	},
+	{
+		slug: 'jotno',
+		title: 'Jotno',
+		tagline: 'Mental wellness support that combines brain signals and language models',
+		type: 'Research and innovation',
+		theme: 'neuro',
+		status: null,
+		sortKey: 0,
+		summary:
+			'Jotno is a patient-centred approach to primary mental wellness. It brings together brain–computer interface measurements and large language models, with the aim of acting early and preventing problems instead of waiting for a crisis.',
+		highlights: ['Pairs brain–computer interface data with a large language model.', 'Focuses on proactive, preventive care.'],
+		links: [],
+		sources: [CV]
+	},
+	{
+		slug: 'smart-nda',
+		title: 'Smart NDA',
+		tagline: 'Screening for neurodevelopmental impairment from birth to five',
+		type: 'Research and innovation',
+		theme: 'assistive',
+		funding: [{ funder: 'Institute of Advanced Research, UIU', year: 2023 }],
+		status: null,
+		sortKey: 0,
+		summary:
+			'Smart NDA is an AI tool for screening neurodevelopmental impairments in children aged 0 to 60 months in Bangladesh. It builds on a cloud-based framework for smart devices that the team first published in 2016.',
+		highlights: ['Covers children aged 0 to 60 months.', 'Runs on smart devices connected to a cloud service.'],
+		links: [],
+		sources: [CV, 'https://doi.org/10.1109/MEDITEC.2016.7835393']
+	},
+	{
+		slug: 'srh-care',
+		title: 'SRH Care',
+		tagline: 'AI-supported sexual and reproductive health care for adults',
+		type: 'Research and innovation',
+		theme: 'language',
+		funding: [{ funder: 'Institute of Advanced Research, UIU', year: 2023 }],
+		status: null,
+		sortKey: 0,
+		summary:
+			'SRH Care is an AI tool for providing sexual and reproductive health care to adults in Bangladesh. It sits alongside SuSastho.AI, which answers similar questions for adolescents.',
+		highlights: ['Designed for adults in Bangladesh.', 'Covers sexual and reproductive health.'],
+		links: [],
+		sources: [CV]
+	},
+	{
+		slug: 'ar-autism-literacy',
+		title: 'AR for autism literacy',
+		tagline: 'Augmented reality to help autistic children learn to read',
+		type: 'Research and innovation',
+		theme: 'assistive',
+		funding: [{ funder: 'Institute of Advanced Research, UIU, and University of Liberal Arts Bangladesh', year: 2022 }],
+		status: null,
+		sortKey: 0,
+		summary:
+			'This study set out to test whether augmented reality can help children with autism spectrum disorder build literacy skills. It ran with the University of Liberal Arts Bangladesh and produced a systematic review of augmented reality interventions for autistic children.',
+		highlights: ['Feasibility study on augmented reality for literacy.', 'Systematic review published in Computers in 2023.'],
+		partners: ['University of Liberal Arts Bangladesh'],
+		links: [],
+		sources: [CV, 'https://doi.org/10.3390/computers12100215']
+	},
+	{
+		slug: 'assistive-bci',
+		title: 'Assistive BCI for communication',
+		tagline: 'Helping paralysed patients communicate with a single EEG channel',
+		type: 'Research and innovation',
+		theme: 'neuro',
+		funding: [{ funder: 'Institute of Advanced Research, UIU', year: 2025 }],
+		status: null,
+		sortKey: 0,
+		summary:
+			'People who are paralysed can lose the ability to speak or write. This project is building an assistive brain–computer interface that uses a single-channel EEG device and machine learning to help them communicate.',
+		highlights: ['Uses one EEG channel, which keeps the hardware simple.', 'Machine learning interprets the signal.'],
+		links: [],
+		sources: [CV]
+	},
+	{
+		slug: 'fetal-health-monitoring',
+		title: 'Fetal health monitoring',
+		tagline: 'A wearable sensor array that follows a baby’s movements',
+		type: 'Research and innovation',
+		theme: 'health',
+		funding: [{ funder: 'Imperial College London', year: 2024 }],
+		status: null,
+		sortKey: 0,
+		summary:
+			'Sudden changes in a baby’s movements can come before a crisis, yet tracking outside a clinic still depends on what the mother feels. With Imperial College London, this research tested a wearable array of vibration and acoustic sensors, with machine learning to recognise fetal movement.',
+		highlights: ['Combines piezoelectric and acoustic sensing.', 'Tested with 25 pregnant participants against ultrasound.', 'Intended for low- and middle-income countries, where frequent scans are not feasible.'],
+		partners: ['Imperial College London'],
+		links: [],
+		sources: [CV, 'https://doi.org/10.3389/fbioe.2025.1691064']
+	},
+	{
+		slug: 'covid-19-surveillance',
+		title: 'National COVID-19 surveillance system',
+		tagline: 'Community screening and tracking across Bangladesh',
+		type: 'Research and innovation',
+		theme: 'population',
+		status: null,
+		sortKey: 0,
+		summary:
+			'When COVID-19 reached Bangladesh, laboratory testing was out of reach for most rural areas. This nationwide system let community health workers screen people through a mobile app, at home or by phone, and used rule-based AI to decide the next step for each person. It was integrated with DHIS2, the government’s health information platform.',
+		highlights: ['Mobile app and cloud server for education, screening and tracking.', 'Screening by home visit or telephone call.', 'Rule-based AI guides the decision after each screening.', 'Integrated with DHIS2.'],
+		partners: ['Directorate General of Health Services (DGHS)'],
+		links: [],
+		sources: [CV, 'https://doi.org/10.3389/fdgth.2023.1059446']
+	},
+	{
+		slug: 'medical-oxygen',
+		title: 'Medical oxygen management',
+		tagline: 'Predicting oxygen supply and demand for hospitals',
+		type: 'Research and innovation',
+		theme: 'population',
+		status: null,
+		sortKey: 0,
+		summary:
+			'Medical oxygen is a life-saving treatment for respiratory illness. This digital surveillance platform was designed to predict the supply of and demand for medical oxygen across Bangladesh. The team also published a systematic review of the medical oxygen ecosystem.',
+		highlights: ['Forecasts supply and demand for medical oxygen.', 'Developed with UNICEF and the Directorate General of Health Services.'],
+		partners: ['UNICEF', 'Directorate General of Health Services (DGHS)'],
+		links: [],
+		sources: [CV, 'https://doi.org/10.1101/2022.10.23.22281394']
+	},
+	{
+		slug: 'central-cancer-registry',
+		title: 'Central Cancer Registry',
+		tagline: 'A national record of cancer cases and diagnoses',
+		type: 'Research and innovation',
+		theme: 'population',
+		status: null,
+		sortKey: 0,
+		summary:
+			'Planning cancer care needs reliable records. The Central Cancer Registry is a registration and management system for Bangladesh that maps clinical diagnoses to 84 types of cancer.',
+		highlights: ['Covers 84 cancer types.', 'Mapping algorithms link clinical diagnoses to cancer types.'],
+		partners: ['Bangladesh Cancer Society'],
+		links: [],
+		sources: [CV]
+	},
+	{
+		slug: 'enriched-sastho',
+		title: 'Enriched Sastho',
+		tagline: 'Doorstep primary care with smart diagnostic devices',
+		type: 'Research and innovation',
+		theme: 'population',
+		status: null,
+		sortKey: 0,
+		summary:
+			'Enriched Sastho is a digital health model that brings preventive and primary care to people’s doors. It uses smart point-of-care devices and has served more than 2 million people in partnership with PKSF.',
+		highlights: ['More than 2 million people served.', 'Smart point-of-care diagnostic devices used at the doorstep.'],
+		partners: ['Palli Karma-Sahayak Foundation (PKSF)'],
+		links: [],
+		sources: [CV]
+	},
+	{
+		slug: 'tottho-apa',
+		title: 'Tottho Apa health service',
+		tagline: 'Primary healthcare for marginalised women',
+		type: 'Research and innovation',
+		theme: 'population',
+		status: null,
+		sortKey: 0,
+		summary:
+			'Tottho Apa is a government programme that empowers women through information technology. This project developed its app for preventive and primary healthcare, which supports 1,470 female providers across Bangladesh.',
+		highlights: ['Supports 1,470 female providers.', 'Preventive and primary healthcare for marginalised women.'],
+		partners: ['Ministry of Women and Children Affairs, Government of Bangladesh'],
+		links: [],
+		sources: [CV]
+	},
+	{
+		slug: 'garment-worker-health',
+		title: 'SuSastho digital health scheme',
+		tagline: 'Connected healthcare for garment workers',
+		type: 'Research and innovation',
+		theme: 'population',
+		status: null,
+		sortKey: 0,
+		summary:
+			'The SuSastho Digital Health Inclusion Scheme was created to improve the lives of ready-made garment workers. It combines connected point-of-care devices with a digital health platform and was supported by the International Labour Organization.',
+		highlights: ['Designed for workers in the ready-made garment sector.', 'Connected point-of-care devices linked to a digital platform.'],
+		partners: ['International Labour Organization (ILO)'],
+		links: [],
+		sources: [CV]
 	},
 
 	// ---------- programmes, competitions and events ----------

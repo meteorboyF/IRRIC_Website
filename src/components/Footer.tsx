@@ -6,7 +6,7 @@ import { NAV } from './nav';
 
 const COLUMNS = [
 	{ heading: 'Institute', links: [NAV.about, NAV.people, NAV.partners, NAV.news] },
-	{ heading: 'Work', links: [NAV.projects, NAV.programmes, NAV.careers, NAV.contact] },
+	{ heading: 'Work', links: [NAV.projects, NAV.publications, NAV.programmes, NAV.careers, NAV.contact] },
 	{ heading: 'Legal', links: [NAV.privacy, NAV.terms, NAV.cookies] }
 ];
 

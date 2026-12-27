@@ -39,6 +39,15 @@ export type ProjectType =
 /** Only statuses a source states. Unknown is `null`, never a guess. */
 export type ProjectStatus = 'Ongoing' | 'Commercialised' | 'Completed' | null;
 
+/** Research themes shared by projects and publications. */
+export type ThemeId = 'health' | 'population' | 'language' | 'neuro' | 'assistive' | 'society';
+
+export interface Funding {
+	funder: string;
+	/** Year of award. */
+	year: number;
+}
+
 export interface Project {
 	slug: string;
 	title: string;
@@ -46,6 +55,10 @@ export interface Project {
 	tagline: string;
 	type: ProjectType;
 	status: ProjectStatus;
+	/** Required for research projects: sorts them, and colours their artwork. */
+	theme?: ThemeId;
+	/** Documented grants, newest first. */
+	funding?: Funding[];
 	/** Research areas as IRIIC tags them, e.g. 'Artificial intelligence'. */
 	areas?: string[];
 	/** Human-readable date. Omitted when no source states one. */
@@ -144,5 +157,31 @@ export interface Recognition {
 	year: number;
 	title: string;
 	recipient: string;
+	sources: string[];
+}
+
+export type PublicationKind = 'Journal article' | 'Conference paper' | 'Book chapter' | 'Book' | 'Preprint';
+
+export interface Publication {
+	id: string;
+	title: string;
+	/** In published order; long lists are shortened and `authorCount` set. */
+	authors: string[];
+	authorCount?: number;
+	venue: string;
+	year: number;
+	kind: PublicationKind;
+	theme: ThemeId;
+	/** DOI or publisher link; omitted when none is recorded. */
+	url?: string;
+	/** Slugs of the projects this work belongs to. */
+	projects?: string[];
+	featured?: boolean;
+}
+
+export interface PatentRecord {
+	title: string;
+	reference?: string;
+	project?: string;
 	sources: string[];
 }

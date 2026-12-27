@@ -6,9 +6,9 @@ import { Icon } from './Icon';
 import { CTA, NAV } from './nav';
 
 const ABOUT_MENU = [NAV.about, NAV.people, NAV.partners];
-const MAIN = [NAV.projects, NAV.programmes, NAV.careers, NAV.news];
+const MAIN = [NAV.projects, NAV.publications, NAV.programmes, NAV.careers, NAV.news];
 
-const linkClass = ({ isActive }: { isActive: boolean }) =>
+const linkClass = (isActive: boolean) =>
 	`rounded-full px-4 py-2 text-[0.9375rem] font-semibold transition-colors hover:text-ocean-800 ${isActive ? 'bg-ocean-50 text-ocean-800' : 'text-ink-700'}`;
 
 export function Navbar() {
@@ -22,7 +22,10 @@ export function Navbar() {
 	const menuId = useId();
 	const mobileId = useId();
 	const [logoWidth, logoHeight] = imageSize('brand/iriic-logo');
-	const inAbout = ABOUT_MENU.some((item) => location.pathname.endsWith(item.to));
+	// Pages are prerendered without the trailing slash and served with it, so
+	// compare one form; otherwise the current page is not marked after loading.
+	const path = `${location.pathname.replace(/\/$/, '')}/`;
+	const inAbout = ABOUT_MENU.some((item) => path === item.to);
 
 	// Close menus on navigation (state adjusted during render, not in an effect).
 	const [lastPath, setLastPath] = useState(location.pathname);
@@ -112,9 +115,9 @@ export function Navbar() {
 						)}
 					</div>
 					{MAIN.map((item) => (
-						<NavLink key={item.to} to={item.to} className={linkClass}>
+						<Link key={item.to} to={item.to} className={linkClass(path.startsWith(item.to))} aria-current={path === item.to ? 'page' : path.startsWith(item.to) ? 'true' : undefined}>
 							{item.label}
-						</NavLink>
+						</Link>
 					))}
 					</div>
 					<Link to={CTA.to} className="btn btn-cta btn-sm">

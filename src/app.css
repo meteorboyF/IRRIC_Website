@@ -455,6 +455,169 @@
 		background: var(--color-ocean-100);
 	}
 
+	/* ---------- research themes and project artwork ----------
+	   Each theme sets a ground, a dot colour, an accent and its text colours.
+	   Text pairs all meet WCAG AA on their ground. */
+	.theme-health {
+		--art-star: #79afd6;
+		--art-ground: #0e5687;
+		--art-dot: #bbe2ff;
+		--art-accent: #ffaf63;
+		--art-text: #ffffff;
+	}
+
+	.theme-population {
+		--art-star: #7fd6bd;
+		--art-ground: #0b5148;
+		--art-dot: #9fe3cf;
+		--art-accent: #ffd2a9;
+		--art-text: #ffffff;
+	}
+
+	.theme-language {
+		--art-star: #f79431;
+		--art-ground: #f79431;
+		--art-dot: #5b2100;
+		--art-accent: #ffffff;
+		--art-text: #03101e;
+	}
+
+	.theme-neuro {
+		--art-star: #a9a5ff;
+		--art-ground: #2a2566;
+		--art-dot: #c2c0ff;
+		--art-accent: #ffaf63;
+		--art-text: #ffffff;
+	}
+
+	.theme-assistive {
+		--art-star: #e7f5ff;
+		--art-ground: #bbe2ff;
+		--art-dot: #0e5687;
+		--art-accent: #ae5600;
+		--art-text: #03101e;
+	}
+
+	.theme-society {
+		--art-star: #ffd2a9;
+		--art-ground: #ffd2a9;
+		--art-dot: #904100;
+		--art-accent: #0e5687;
+		--art-text: #03101e;
+	}
+
+	.theme-ground {
+		background: var(--art-ground);
+		color: var(--art-text);
+	}
+
+	.theme-ground ::selection {
+		background: var(--art-accent);
+		color: var(--art-ground);
+	}
+
+	.theme-ground :focus-visible {
+		outline-color: var(--art-text);
+	}
+
+	/* A small dot in the theme's ground colour, used beside theme names. */
+	.theme-dot {
+		flex: none;
+		width: 0.75rem;
+		height: 0.75rem;
+		border-radius: 9999px;
+		background: var(--art-ground);
+		box-shadow: inset 0 0 0 1px rgb(3 16 30 / 0.18);
+	}
+
+	/* On dark ground the dot matches the paper points in the constellation. */
+	.on-dark .theme-dot {
+		background: var(--art-star);
+		box-shadow: none;
+	}
+
+	/* Fades the constellation out where the page title sits. */
+	.constellation-fade {
+		mask-image: linear-gradient(to bottom, #000 35%, transparent 62%);
+	}
+	@media (min-width: 64rem) {
+		.constellation-fade {
+			mask-image: linear-gradient(to right, transparent 18%, #000 55%);
+		}
+	}
+
+	.project-art {
+		position: relative;
+		overflow: hidden;
+		background: var(--art-ground);
+	}
+
+	/* The prerendered drawing: a dotted outline, shown until the canvas draws. */
+	.art-outline {
+		position: absolute;
+		inset: 12%;
+		width: 76%;
+		height: 76%;
+		fill: none;
+		stroke: var(--art-dot);
+		stroke-width: 3;
+		stroke-linecap: round;
+		stroke-dasharray: 0 4.2;
+	}
+
+	.art-outline-accent {
+		stroke: var(--art-accent);
+	}
+
+	/* Oversized filter names with their counts, as on a research index. */
+	.index-tab {
+		position: relative;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: clamp(1.45rem, 3.1vw, 2.5rem);
+		letter-spacing: -0.03em;
+		line-height: 1.15;
+		color: var(--color-ink-500);
+		cursor: pointer;
+		transition: color 0.2s ease;
+	}
+
+	.index-tab sup {
+		margin-left: 0.15em;
+		font-size: 0.42em;
+		font-weight: 600;
+		letter-spacing: 0;
+		vertical-align: super;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.index-tab:hover {
+		color: var(--color-ocean-700);
+	}
+
+	.index-tab[aria-pressed='true'] {
+		color: var(--color-ink-900);
+		background: linear-gradient(var(--color-ember-400), var(--color-ember-400)) 0 100% / 100% 0.1em no-repeat;
+	}
+
+	.art-tile {
+		transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.group:hover .art-tile {
+		transform: scale(1.04);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.art-tile,
+		.index-tab {
+			transition: none;
+		}
+		.group:hover .art-tile {
+			transform: none;
+		}
+	}
+
 	/* ---------- forms ---------- */
 	.field {
 		width: 100%;

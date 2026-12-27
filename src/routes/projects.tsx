@@ -1,17 +1,18 @@
 import { useId, useMemo, useState } from 'react';
 import { projectTypes, projectYear, projects } from '../data/projects';
-import type { Project, ProjectStatus, ProjectType } from '../data/types';
+import { themes } from '../data/themes';
+import type { Project, ProjectStatus, ProjectType, ThemeId } from '../data/types';
+import { ArtWall } from '../components/art/ArtWall';
 import { CtaBand } from '../components/CtaBand';
 import { GalleryModal } from '../components/GalleryModal';
 import { Icon } from '../components/Icon';
-import { PageIntro } from '../components/PageIntro';
 import { ProjectCard } from '../components/ProjectCard';
 import { seo } from '../lib/seo';
 
 export const meta = () =>
 	seo({
 		title: 'Projects',
-		description: 'Research and innovation projects, incubation cohorts, hackathons, events and partnerships from IRIIC at United International University, searchable by type, year and status.',
+		description: 'Research projects, incubation cohorts, hackathons, events and partnerships from IRIIC at United International University, searchable by type, research theme, year and status.',
 		path: '/projects/',
 		image: 'hero/projects'
 	});
@@ -20,9 +21,14 @@ type Sort = 'featured' | 'newest' | 'oldest' | 'az';
 const STATUSES: Exclude<ProjectStatus, null>[] = ['Ongoing', 'Commercialised', 'Completed'];
 const YEARS = [...new Set(projects.map(projectYear).filter((year): year is number => year !== null))].sort((a, b) => b - a);
 
+const RESEARCH: ProjectType = 'Research and innovation';
+/** The index's own short names for each type of work. */
+const TYPE_NAMES: Record<ProjectType, string> = { 'Research and innovation': 'Research', Incubation: 'Incubation', Competition: 'Hackathons', Event: 'Events', Training: 'Training', Partnership: 'Agreements', Visit: 'Visits' };
+const themeCount = (id: ThemeId) => projects.filter((project) => project.theme === id).length;
+
 function matches(project: Project, query: string): boolean {
 	if (!query) return true;
-	const haystack = [project.title, project.tagline, project.type, project.summary, project.dateLabel, ...(project.areas ?? []), ...(project.partners ?? [])].filter(Boolean).join(' ').toLocaleLowerCase('en-GB');
+	const haystack = [project.title, project.tagline, project.type, project.summary, project.dateLabel, themes.find((theme) => theme.id === project.theme)?.label, ...(project.funding ?? []).map((grant) => grant.funder), ...(project.areas ?? []), ...(project.partners ?? [])].filter(Boolean).join(' ').toLocaleLowerCase('en-GB');
 	return query
 		.toLocaleLowerCase('en-GB')
 		.split(/\s+/)
@@ -66,34 +72,74 @@ export default function Projects() {
 	const [query, setQuery] = useState('');
 	const [sort, setSort] = useState<Sort>('featured');
 	const [type, setType] = useState<ProjectType | null>(null);
+	const [theme, setTheme] = useState<ThemeId | null>(null);
 	const [year, setYear] = useState<number | null>(null);
 	const [status, setStatus] = useState<Exclude<ProjectStatus, null> | null>(null);
 	const [gallery, setGallery] = useState<Project | null>(null);
 
 	const results = useMemo(() => {
 		const query_ = query.trim();
-		const filtered = projects.filter((project) => (type === null || project.type === type) && (year === null || projectYear(project) === year) && (status === null || project.status === status) && matches(project, query_));
+		const filtered = projects.filter((project) => (type === null || project.type === type) && (theme === null || project.theme === theme) && (year === null || projectYear(project) === year) && (status === null || project.status === status) && matches(project, query_));
 		return sortProjects(filtered, sort);
-	}, [query, sort, type, year, status]);
+	}, [query, sort, type, theme, year, status]);
 
-	const filtersActive = query.trim() !== '' || type !== null || year !== null || status !== null;
+	const filtersActive = query.trim() !== '' || type !== null || theme !== null || year !== null || status !== null;
 	function clearFilters() {
 		setQuery('');
 		setType(null);
+		setTheme(null);
 		setYear(null);
 		setStatus(null);
 	}
 
+	function chooseType(next: ProjectType | null) {
+		setType(next);
+		// Themes only sort research, so they leave with it.
+		if (next !== null && next !== RESEARCH) setTheme(null);
+	}
+
 	return (
 		<>
-			<PageIntro eyebrow="Projects" title="Everything IRIIC has built, run and signed" lede="Research projects, incubation cohorts, hackathons, events, visits and partnership agreements." photo="hero/projects" photoAlt="Hackathon participants discussing a solution around a laptop" inset={{ photo: 'projects/focus-mind/cover', alt: 'Adults in a meeting room, some wearing EEG headbands, during a Focus Mind session' }} />
+			<section className="surface-sky overflow-hidden">
+				<div className="container-page grid items-center gap-10 pt-12 pb-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 lg:pt-16 lg:pb-20">
+					<div className="rise">
+						<h1 className="text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.02] text-balance">Everything IRIIC has built, run and signed</h1>
+						<p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-700">Research projects, incubation cohorts, hackathons, events, visits and partnership agreements.</p>
+					</div>
+					<ArtWall slugs={['virtual-eye-doc', 'susastho-ai', 'mindwave-analytics', 'cmed', 'bolte-chai', 'i-power', 'covid-19-surveillance', 'ckd', 'aimscribe']} />
+				</div>
+			</section>
 
 			<section className="bg-white py-20 lg:py-24" aria-labelledby="index-heading">
 				<div className="container-page">
 					<h2 id="index-heading" className="sr-only">
 						Project index
 					</h2>
-					<div className="card flex flex-col gap-6 bg-paper p-5 sm:p-6">
+					<div role="group" aria-label="Type of work" className="flex flex-wrap gap-x-7 gap-y-2">
+						<button type="button" className="index-tab" aria-pressed={type === null} onClick={() => chooseType(null)}>
+							Everything<sup>{projects.length}</sup>
+						</button>
+						{projectTypes.map((option) => (
+							<button key={option} type="button" className="index-tab" aria-pressed={type === option} onClick={() => chooseType(type === option ? null : option)}>
+								{TYPE_NAMES[option]}
+								<sup>{projects.filter((project) => project.type === option).length}</sup>
+							</button>
+						))}
+					</div>
+
+					{(type === null || type === RESEARCH) && (
+						<div role="group" aria-label="Research theme" className="mt-8 flex flex-wrap gap-2">
+							{themes.map((option) => (
+								<button key={option.id} type="button" className="chip" aria-pressed={theme === option.id} onClick={() => setTheme(theme === option.id ? null : option.id)}>
+									<span className={`theme-dot theme-${option.id}`} aria-hidden="true" />
+									{option.label}
+									<span className="font-medium opacity-70">{themeCount(option.id)}</span>
+								</button>
+							))}
+						</div>
+					)}
+
+					<div className="mt-10 grid gap-6 border-t border-ink-900/10 pt-8">
 						<div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 							<div className="w-full sm:max-w-md">
 								<label htmlFor={searchId} className="mb-1.5 block text-sm font-semibold text-ink-800">
@@ -116,7 +162,6 @@ export default function Projects() {
 								</select>
 							</div>
 						</div>
-						<FilterGroup label="Type" options={projectTypes} value={type} onChange={setType} />
 						<div className="grid gap-6 lg:grid-cols-2">
 							<FilterGroup label="Year" options={YEARS} value={year} onChange={setYear} />
 							<FilterGroup label="Status" options={STATUSES} value={status} onChange={setStatus} />

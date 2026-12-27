@@ -1,5 +1,7 @@
 import { Link } from 'react-router';
+import { themeById } from '../data/themes';
 import type { Project } from '../data/types';
+import { ProjectArt } from './art/ProjectArt';
 import { Icon } from './Icon';
 import { ProjectImage } from './ProjectImage';
 import { StatusTag } from './StatusTag';
@@ -11,11 +13,16 @@ import { StatusTag } from './StatusTag';
  */
 export function ProjectCard({ project, onOpenGallery, headingLevel = 'h3', size = 'normal' }: { project: Project; onOpenGallery?: (project: Project) => void; headingLevel?: 'h2' | 'h3'; size?: 'normal' | 'large' }) {
 	const Heading = headingLevel;
+	const theme = project.theme && themeById.get(project.theme);
 	const large = size === 'large';
 	const media = large ? 'aspect-[16/10] lg:aspect-auto lg:min-h-[20rem] lg:flex-1' : 'aspect-[16/10]';
 	return (
 		<article className="card group relative flex h-full flex-col overflow-hidden transition-[border-color,box-shadow] duration-300 hover:border-ocean-700/35 hover:shadow-card-lg focus-within:shadow-card-lg motion-reduce:transition-none">
-			{project.image ? (
+			{project.theme ? (
+				<div className={`overflow-hidden ${media}`}>
+					<ProjectArt slug={project.slug} theme={project.theme} className="art-tile h-full min-h-full w-full" gap={large ? 9 : 6} />
+				</div>
+			) : project.image ? (
 				<ProjectImage image={project.image} sizes={large ? '(min-width: 1024px) 60vw, 100vw' : '(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw'} className={media} decorative />
 			) : (
 				<div className={`traces flex items-end bg-ocean-50 p-5 ${media}`} aria-hidden="true">
@@ -24,7 +31,7 @@ export function ProjectCard({ project, onOpenGallery, headingLevel = 'h3', size 
 			)}
 			<div className={`flex flex-col p-6 ${large ? 'lg:p-8' : 'flex-1'}`}>
 				<div className="flex flex-wrap items-center gap-2">
-					<span className="tag">{project.type}</span>
+					<span className="tag">{theme?.label ?? project.type}</span>
 					<StatusTag status={project.status} />
 					{project.dateLabel && (
 						<span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-600">

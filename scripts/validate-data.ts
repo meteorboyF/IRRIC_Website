@@ -13,6 +13,10 @@ import { fileURLToPath } from 'node:url';
 import { partners } from '../src/data/partners.ts';
 import { people } from '../src/data/people.ts';
 import { press } from '../src/data/press.ts';
+import { glyphs } from '../src/components/art/glyphs.ts';
+import { acceptedPatents, filedPatents } from '../src/data/patents.ts';
+import { publications } from '../src/data/publications.ts';
+import { themeById } from '../src/data/themes.ts';
 import { projects } from '../src/data/projects.ts';
 import type { ImageRef } from '../src/data/types.ts';
 import { vacancies } from '../src/data/vacancies.ts';
@@ -128,9 +132,39 @@ for (const project of projects) {
 	}
 }
 
+// ---- research: themes, artwork, publications, patents ----
+for (const project of projects) {
+	if (project.type !== 'Research and innovation') continue;
+	const where = `project ${project.slug}`;
+	if (!project.theme || !themeById.has(project.theme)) fail(where, 'research project needs a known theme');
+	if (!glyphs[project.slug]) fail(where, 'research project has no artwork in components/art/glyphs.ts');
+	for (const grant of project.funding ?? []) if (grant.year < 2014 || grant.year > 2100) fail(where, `funding year ${grant.year} is out of range`);
+}
+for (const slug of Object.keys(glyphs)) if (!projectSlugs.has(slug)) fail(`artwork ${slug}`, 'no such project');
+checkSlugs('publication', publications.map((p) => p.id));
+const publicationTitles = new Set<string>();
+const publicationUrls = new Set<string>();
+for (const item of publications) {
+	const where = `publication ${item.id}`;
+	const key = item.title.toLowerCase().replace(/[^a-z0-9]/g, '');
+	if (publicationTitles.has(key)) fail(where, 'duplicate title');
+	publicationTitles.add(key);
+	if (!item.authors.length || !item.venue.trim()) fail(where, 'needs authors and a venue');
+	if (!item.authors.includes('Khondaker A. Mamun')) fail(where, 'author list does not name Khondaker A. Mamun');
+	if (item.year < 2000 || item.year > 2100) fail(where, `year ${item.year} is out of range`);
+	if (!themeById.has(item.theme)) fail(where, `unknown theme ${item.theme}`);
+	checkUrl(where, item.url);
+	if (item.url) {
+		if (publicationUrls.has(item.url)) fail(where, `duplicate link ${item.url}`);
+		publicationUrls.add(item.url);
+	}
+	for (const slug of item.projects ?? []) if (!projectSlugs.has(slug)) fail(where, `unknown project ${slug}`);
+}
+for (const slug of [...filedPatents, ...acceptedPatents.flatMap((item) => (item.project ? [item.project] : []))]) if (!projectSlugs.has(slug)) fail(`patent ${slug}`, 'unknown project');
+
 if (errors.length) {
 	console.error(`validate-data: ${errors.length} problem(s)\n`);
 	for (const error of errors) console.error(`  ${error}`);
 	process.exit(1);
 }
-console.log(`validate-data: ${projects.length} projects, ${vacancies.length} vacancies, ${partners.length} partners, ${people.length} people, ${press.length} press items. All valid.`);
+console.log(`validate-data: ${projects.length} projects, ${publications.length} publications, ${vacancies.length} vacancies, ${partners.length} partners, ${people.length} people, ${press.length} press items. All valid.`);

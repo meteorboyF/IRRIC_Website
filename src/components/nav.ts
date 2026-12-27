@@ -8,6 +8,7 @@ export const NAV = {
 	people: { to: '/about/people/', label: 'People' },
 	partners: { to: '/partners/', label: 'Partners' },
 	projects: { to: '/projects/', label: 'Projects' },
+	publications: { to: '/publications/', label: 'Publications' },
 	programmes: { to: '/programmes/', label: 'Programmes' },
 	careers: { to: '/careers/', label: 'Careers' },
 	news: { to: '/news/', label: 'News' },

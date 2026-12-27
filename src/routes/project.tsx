@@ -4,7 +4,12 @@ import { PageIntro } from '../components/PageIntro';
 import { Link, useParams } from 'react-router';
 import { pressByProject } from '../data/press';
 import { projectBySlug, projects } from '../data/projects';
+import { filedPatents } from '../data/patents';
+import { publicationsByProject } from '../data/publications';
+import { themeById } from '../data/themes';
 import type { ImageRef } from '../data/types';
+import { ProjectHero } from '../components/art/ProjectHero';
+import { PublicationItem } from '../components/PublicationItem';
 import { CtaBand } from '../components/CtaBand';
 import { Icon } from '../components/Icon';
 import { Lightbox } from '../components/Lightbox';
@@ -49,14 +54,18 @@ export default function ProjectDetail() {
 	const photos: ImageRef[] = [...(project.image ? [project.image] : []), ...(project.gallery ?? [])];
 	const visible = showAll ? photos : photos.slice(0, PREVIEW);
 	const coverage = pressByProject(project.slug);
-	const related = projects.filter((other) => other.slug !== project.slug && other.type === project.type).slice(0, 3);
+	const others = projects.filter((other) => other.slug !== project.slug && other.type === project.type);
+	// Same theme first, then the rest of the same type.
+	const related = [...others.filter((other) => other.theme === project.theme), ...others.filter((other) => other.theme !== project.theme)].slice(0, 3);
+	const papers = publicationsByProject(project.slug);
+	const theme = project.theme && themeById.get(project.theme);
 	const heroPhoto = project.image && project.image.fit !== 'contain' ? project.image : null;
 	// A second photograph from the same event, when there is one.
 	const insetPhoto = heroPhoto ? project.gallery?.find((photo) => photo.fit === 'cover' && photo.name !== heroPhoto.name) : undefined;
 
 	const eyebrow = `${project.type}${project.dateLabel ? ` · ${project.dateLabel}` : ''}`;
 	const backLink = (
-		<Link to={NAV.projects.to} className="inline-flex items-center gap-2 text-sm font-semibold text-ocean-800 hover:text-ink-900">
+		<Link to={NAV.projects.to} className={`inline-flex items-center gap-2 text-sm font-semibold ${project.theme ? 'underline-offset-4 hover:underline' : 'text-ocean-800 hover:text-ink-900'}`}>
 			<Icon name="arrow-left" className="h-4 w-4" />
 			{NAV.projects.label}
 		</Link>
@@ -70,7 +79,9 @@ export default function ProjectDetail() {
 
 	return (
 		<>
-			{heroPhoto ? (
+			{project.theme ? (
+				<ProjectHero project={project} theme={project.theme} before={backLink} />
+			) : heroPhoto ? (
 				<PageIntro eyebrow={eyebrow} title={project.title} lede={project.tagline} photo={heroPhoto.name} photoAlt={heroPhoto.alt} inset={insetPhoto ? { photo: insetPhoto.name, alt: insetPhoto.alt } : undefined} before={backLink} />
 			) : (
 				<PageHeader eyebrow={eyebrow} title={project.title} lede={project.tagline} before={backLink} />
@@ -92,6 +103,31 @@ export default function ProjectDetail() {
 									</dd>
 								</div>
 							)}
+							{theme && (
+								<div className="border-t border-ink-900/8 pt-5">
+									<dt className="eyebrow">Research theme</dt>
+									<dd className="mt-1.5 flex items-center gap-2 font-semibold">
+										<span className={`theme-dot theme-${theme.id}`} aria-hidden="true" />
+										{theme.label}
+									</dd>
+								</div>
+							)}
+							{project.funding && (
+								<div className="border-t border-ink-900/8 pt-5">
+									<dt className="eyebrow">Funding</dt>
+									{project.funding.map((grant) => (
+										<dd key={`${grant.funder}-${grant.year}`} className="mt-1.5 leading-snug">
+											<span className="font-semibold">{grant.funder}</span>, {grant.year}
+										</dd>
+									))}
+								</div>
+							)}
+							{filedPatents.includes(project.slug) && (
+								<div className="border-t border-ink-900/8 pt-5">
+									<dt className="eyebrow">Intellectual property</dt>
+									<dd className="mt-1.5 font-semibold">Patent or copyright application in process</dd>
+								</div>
+							)}
 							{project.dateLabel && (
 								<div className="border-t border-ink-900/8 pt-5">
 									<dt className="eyebrow">Date</dt>
@@ -111,7 +147,7 @@ export default function ProjectDetail() {
 								</div>
 							)}
 						</dl>
-						{project.image && project.image.fit === 'contain' && <ProjectImage image={project.image} sizes="(min-width: 1024px) 35vw, 100vw" className="card mt-6 aspect-[4/3]" priority />}
+						{project.image && (project.theme || project.image.fit === 'contain') && <ProjectImage image={project.image} sizes="(min-width: 1024px) 35vw, 100vw" className="card mt-6 aspect-[4/3]" priority />}
 					</Reveal>
 
 					<Reveal delay={1}>
@@ -157,6 +193,29 @@ export default function ProjectDetail() {
 					</Reveal>
 				</div>
 			</section>
+
+			{papers.length > 0 && (
+				<section className="border-t border-ink-900/8 bg-white py-16 lg:py-24" aria-labelledby="papers-heading">
+					<div className="container-page grid gap-10 lg:grid-cols-[0.6fr_1.4fr]">
+						<div>
+							<h2 id="papers-heading" className="font-display text-3xl font-bold">
+								{papers.length === 1 ? 'One paper' : `${papers.length} papers`}
+							</h2>
+							<Link to={NAV.publications.to} className="link mt-4 inline-flex items-center gap-1.5">
+								{NAV.publications.label}
+								<Icon name="arrow-right" className="h-4 w-4" />
+							</Link>
+						</div>
+						<ul className="grid gap-8">
+							{papers.map((item) => (
+								<li key={item.id}>
+									<PublicationItem item={item} showYear showProjects={false} />
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
+			)}
 
 			{photos.length > 1 && (
 				<section className="border-y border-ink-900/8 bg-white py-16 lg:py-24" aria-labelledby="photos-heading">

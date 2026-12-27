@@ -149,3 +149,16 @@ are now ignored in `.github/dependabot.yml`; close the open ones.
 domain at this site, set the `SITE_URL` value in the deploy workflow (or a
 repository variable), add the domain under **Settings → Pages**, and add it
 to the EmailJS allowed origins.
+
+## 9. Publications and research projects
+
+The publications page lists 170 papers from Prof. Mamun's 2026 CV, with
+titles, authors and links checked against Crossref where a DOI exists.
+To add one, edit `src/data/publications.ts`.
+
+- **Left out: "Cardiovascular diseases risk prediction in patients with diabetes…" (2021, CV item J35).** The publisher lists the author as Abdullah Al Mamun. Confirm whether it belongs in the CV.
+- **CV item C90** carries another paper's DOI, so the entry has no link. Supply the right one.
+- Five entries appear twice in the CV and are listed once here.
+- The 24 papers marked "under review" are not listed. Add each when it is accepted.
+- Grants show the funder and year, not the amount. Confirm before publishing amounts.
+- **Portfolio site:** it calls Prof. Mamun lead author of the *Nature Computational Science* paper. The publisher lists Rachel Adams first of 75 authors.
