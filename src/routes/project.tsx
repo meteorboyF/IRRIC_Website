@@ -206,10 +206,10 @@ export default function ProjectDetail() {
 								<Icon name="arrow-right" className="h-4 w-4" />
 							</Link>
 						</div>
-						<ul className="grid gap-8">
-							{papers.map((item) => (
+						<ul className="paper-list">
+							{papers.map((item, index) => (
 								<li key={item.id}>
-									<PublicationItem item={item} showYear showProjects={false} />
+									<PublicationItem item={item} index={index} showYear showProjects={false} />
 								</li>
 							))}
 						</ul>

@@ -1,43 +1,74 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { projectBySlug } from '../data/projects';
+import { themeById } from '../data/themes';
 import type { Publication } from '../data/types';
+import { ProjectArt } from './art/ProjectArt';
 import { Icon } from './Icon';
 import { SmartLink } from './SmartLink';
 
-function authorLine({ authors, authorCount }: Publication): string {
+export function authorLine({ authors, authorCount }: Publication): string {
 	if (authorCount && authorCount > authors.length) return `${authors.join(', ')} and ${authorCount - authors.length} others`;
 	return authors.join(', ');
 }
 
-/** One paper: linked title, authors, venue, and the projects it belongs to. */
-export function PublicationItem({ item, showYear = false, showProjects = true, headingLevel = 'h3' }: { item: Publication; showYear?: boolean; showProjects?: boolean; headingLevel?: 'h3' | 'h4' }) {
+/** The drawing shown with a paper: its project's own, or its theme's emblem. */
+export function paperArt(item: Publication): string {
+	return item.projects?.find((slug) => projectBySlug.get(slug)?.theme) ?? themeById.get(item.theme)?.emblem ?? '';
+}
+
+interface Props {
+	item: Publication;
+	/** Place in its list. Picks one of the theme's three tones, so neighbours differ. */
+	index: number;
+	showYear?: boolean;
+	showProjects?: boolean;
+	headingLevel?: 'h3' | 'h4';
+}
+
+/**
+ * One paper: linked title, authors, venue, and the projects it belongs to.
+ * Under the pointer or keyboard focus the row fills with its own colour and
+ * its artwork appears; the canvas exists only for that moment.
+ */
+export function PublicationItem({ item, index, showYear = false, showProjects = true, headingLevel = 'h3' }: Props) {
+	const [lit, setLit] = useState(false);
 	const Heading = headingLevel;
+	const tone = `tone-${index % 3}`;
 	const related = showProjects ? (item.projects ?? []).map((slug) => projectBySlug.get(slug)).filter((project) => project !== undefined) : [];
 	return (
-		<article className="flex gap-4">
-			<span className={`theme-dot theme-${item.theme} mt-2`} aria-hidden="true" />
+		// The handlers only show decoration; the links inside do the work.
+		// eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
+		<article
+			className={`paper theme-${item.theme} ${tone}`}
+			onPointerEnter={(event) => setLit(event.pointerType === 'mouse')}
+			onPointerLeave={() => setLit(false)}
+			onFocus={() => setLit(true)}
+			onBlur={() => setLit(false)}
+		>
+			{lit && <ProjectArt slug={paperArt(item)} theme={item.theme} className={`paper-art ${tone}`} gap={4.5} />}
+			<span className={`theme-dot theme-${item.theme} ${tone} paper-dot mt-2`} aria-hidden="true" />
 			<div className="min-w-0">
-				<Heading className="font-display text-lg leading-snug font-semibold tracking-tight text-ink-900">
+				<Heading className="font-display text-lg leading-snug font-semibold tracking-tight">
 					{item.url ? (
-						<SmartLink href={item.url} className="underline decoration-ocean-700/25 decoration-1 underline-offset-4 hover:text-ocean-700 hover:decoration-current">
+						<SmartLink href={item.url} className="paper-link">
 							{item.title}
-							<Icon name="arrow-up-right" className="ml-1 inline h-4 w-4 align-baseline text-ocean-700" />
+							<Icon name="arrow-up-right" className="ml-1 inline h-4 w-4 align-baseline" />
 						</SmartLink>
 					) : (
 						item.title
 					)}
 				</Heading>
-				<p className="mt-1.5 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-600">{authorLine(item)}</p>
-				<p className="mt-1 text-[0.9375rem] text-ink-700">
+				<p className="paper-detail mt-1.5 max-w-3xl leading-relaxed">{authorLine(item)}</p>
+				<p className="paper-detail mt-1">
 					<cite className="font-medium">{item.venue}</cite>
-					{showYear && `, ${item.year}`}
-					<span className="text-ink-600"> · {item.kind}</span>
+					{showYear && `, ${item.year}`} · {item.kind}
 				</p>
 				{related.length > 0 && (
 					<ul className="mt-2.5 flex flex-wrap gap-2" aria-label="Related projects">
 						{related.map((project) => (
-							<li key={project.slug}>
-								<Link to={`/projects/${project.slug}/`} className="tag hover:bg-ocean-200">
+							<li key={project.slug} className="relative z-10">
+								<Link to={`/projects/${project.slug}/`} className="paper-tag">
 									{project.title}
 								</Link>
 							</li>

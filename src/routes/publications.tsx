@@ -7,8 +7,11 @@ import { themeById, themes } from '../data/themes';
 import type { Publication, PublicationKind, ThemeId } from '../data/types';
 import { CtaBand } from '../components/CtaBand';
 import { Icon } from '../components/Icon';
+import { ProjectArt } from '../components/art/ProjectArt';
 import { PaperConstellation } from '../components/PaperConstellation';
-import { PublicationItem } from '../components/PublicationItem';
+import { PaperTimeline } from '../components/PaperTimeline';
+import { authorLine, paperArt, PublicationItem } from '../components/PublicationItem';
+import { SmartLink } from '../components/SmartLink';
 import { useHydrated } from '../hooks/useHydrated';
 import { seo } from '../lib/seo';
 
@@ -43,13 +46,13 @@ function byYear(list: Publication[]): [number, Publication[]][] {
 function YearGroup({ year, items }: { year: number; items: Publication[] }) {
 	return (
 		<section className="grid gap-6 border-t border-ink-900/10 py-10 lg:grid-cols-[10rem_1fr]" aria-labelledby={`year-${year}`}>
-			<h3 id={`year-${year}`} className="self-start font-display text-4xl font-bold text-ocean-800 tabular-nums lg:sticky lg:top-24">
+			<h3 id={`year-${year}`} className="scroll-mt-28 self-start font-display text-4xl font-bold text-ocean-800 tabular-nums lg:sticky lg:top-24">
 				{year}
 			</h3>
-			<ul className="grid gap-8">
-				{items.map((item) => (
+			<ul className="paper-list">
+				{items.map((item, index) => (
 					<li key={item.id}>
-						<PublicationItem item={item} headingLevel="h4" />
+						<PublicationItem item={item} index={index} headingLevel="h4" />
 					</li>
 				))}
 			</ul>
@@ -72,6 +75,7 @@ export default function Publications() {
 	const setTheme = (next: ThemeId | null) => setParams(next ? { theme: next } : {}, { replace: true, preventScrollReset: true });
 
 	const results = useMemo(() => publications.filter((item) => (theme === null || item.theme === theme) && (kind === null || item.kind === kind) && matches(item, query.trim())), [theme, kind, query]);
+	const shown = useMemo(() => new Set(results.map((item) => item.id)), [results]);
 	const recent = byYear(results.filter((item) => item.year >= FIRST_LAB_YEAR));
 	const earlier = byYear(results.filter((item) => item.year < FIRST_LAB_YEAR));
 	const filtersActive = theme !== null || kind !== null || query.trim() !== '';
@@ -100,10 +104,24 @@ export default function Publications() {
 					<h2 id="selected-heading" className="text-[clamp(1.8rem,3.4vw,2.75rem)]">
 						Selected papers
 					</h2>
-					<ul className="mt-10 grid gap-10 lg:grid-cols-3">
+					<ul className="mt-10 grid gap-5 lg:grid-cols-3">
 						{FEATURED.map((item) => (
-							<li key={item.id} className="border-t-2 border-ink-900 pt-6">
-								<PublicationItem item={item} showYear />
+							<li key={item.id} className={`theme-${item.theme} theme-ground group relative flex flex-col overflow-hidden rounded-3xl`}>
+								<ProjectArt slug={paperArt(item)} theme={item.theme} className="h-56 w-full" gap={6} interactive />
+								<div className="flex grow flex-col p-7 pt-3">
+									<h3 className="font-display text-2xl leading-tight font-semibold">
+										<SmartLink href={item.url ?? ''} className="stretched decoration-2 underline-offset-4 group-hover:underline">
+											{item.title}
+										</SmartLink>
+									</h3>
+									<p className="mt-4 text-[0.9375rem] leading-relaxed">{authorLine(item)}</p>
+									<p className="mt-auto flex items-end justify-between gap-4 pt-6 font-semibold">
+										<span>
+											<cite>{item.venue}</cite>, {item.year}
+										</span>
+										<Icon name="arrow-up-right" className="h-6 w-6 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
+									</p>
+								</div>
 							</li>
 						))}
 					</ul>
@@ -115,19 +133,24 @@ export default function Publications() {
 					<h2 id="papers-heading" className="text-[clamp(1.8rem,3.4vw,2.75rem)]">
 						All papers
 					</h2>
-					<div role="group" aria-label="Research theme" className="mt-8 flex flex-wrap gap-2">
-						<button type="button" className="chip" aria-pressed={theme === null} onClick={() => setTheme(null)}>
-							All themes
-							<span className="font-medium opacity-70">{publications.length}</span>
-						</button>
+					<div role="group" aria-label="Research theme" className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-4">
 						{themes.map((option) => (
-							<button key={option.id} type="button" className="chip" aria-pressed={theme === option.id} onClick={() => setTheme(theme === option.id ? null : option.id)}>
-								<span className={`theme-dot theme-${option.id}`} aria-hidden="true" />
-								{option.label}
-								<span className="font-medium opacity-70">{countFor(option.id)}</span>
+							<button key={option.id} type="button" className={`theme-tile theme-${option.id} theme-ground group ${theme !== null && theme !== option.id ? 'is-dim' : ''}`} aria-pressed={theme === option.id} onClick={() => setTheme(theme === option.id ? null : option.id)}>
+								<ProjectArt slug={option.emblem} theme={option.id} className="theme-tile-art" gap={5} />
+								<span className="relative font-display text-4xl font-bold tabular-nums sm:text-5xl">
+									{countFor(option.id)}
+									<span className="sr-only"> papers: </span>
+								</span>
+								<span className="relative font-display text-base leading-tight font-semibold sm:text-xl">{option.label}</span>
 							</button>
 						))}
 					</div>
+
+					<div className="mt-14">
+						<h3 className="mb-6 text-2xl">Papers by year</h3>
+						<PaperTimeline papers={publications} shown={shown} />
+					</div>
+
 					<div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end">
 						<div className="w-full sm:max-w-md">
 							<label htmlFor={searchId} className="mb-1.5 block text-sm font-semibold text-ink-800">
