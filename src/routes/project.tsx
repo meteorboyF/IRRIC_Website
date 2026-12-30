@@ -7,13 +7,14 @@ import { projectBySlug, projects } from '../data/projects';
 import { filedPatents } from '../data/patents';
 import { publicationsByProject } from '../data/publications';
 import { themeById } from '../data/themes';
-import type { ImageRef } from '../data/types';
+import type { ImageRef, Project } from '../data/types';
 import { ProjectHero } from '../components/art/ProjectHero';
 import { PublicationItem } from '../components/PublicationItem';
 import { CtaBand } from '../components/CtaBand';
 import { Icon } from '../components/Icon';
 import { Lightbox } from '../components/Lightbox';
 import { ProjectCard } from '../components/ProjectCard';
+import { ProjectSidebar } from '../components/ProjectSidebar';
 import { ProjectStory } from '../components/ProjectStory';
 import { ProjectImage } from '../components/ProjectImage';
 import { Reveal } from '../components/Reveal';
@@ -46,11 +47,23 @@ const PLURAL: Record<string, string> = {
 export default function ProjectDetail() {
 	const { slug = '' } = useParams();
 	const project = projectBySlug.get(slug);
+	if (!project) return <NotFoundContent />;
+
+	return (
+		<div className="project-layout">
+			<ProjectSidebar current={project} />
+			{/* Keyed, so the gallery and artwork start afresh for each project. */}
+			<div key={project.slug} className="min-w-0">
+				<ProjectContent project={project} />
+			</div>
+		</div>
+	);
+}
+
+function ProjectContent({ project }: { project: Project }) {
 	const [lightbox, setLightbox] = useState<number | null>(null);
 	const [showAll, setShowAll] = useState(false);
 	const grid = useRef<HTMLUListElement>(null);
-
-	if (!project) return <NotFoundContent />;
 
 	const photos: ImageRef[] = [...(project.image ? [project.image] : []), ...(project.gallery ?? [])];
 	const visible = showAll ? photos : photos.slice(0, PREVIEW);

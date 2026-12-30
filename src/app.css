@@ -814,6 +814,117 @@
 		outline-color: var(--art-text);
 	}
 
+	/* ---------- project list beside each project page ---------- */
+
+	.project-sidebar {
+		position: sticky;
+		top: 4.25rem;
+		z-index: 40;
+		border-bottom: 1px solid rgb(14 86 135 / 0.12);
+		background: var(--color-white);
+	}
+
+	.project-sidebar-toggle {
+		display: flex;
+		gap: 0.625rem;
+		align-items: center;
+		width: 100%;
+		min-height: 3rem;
+		padding-inline: 1.25rem;
+		font-weight: 600;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.project-sidebar-panel {
+		position: absolute;
+		inset-inline: 0;
+		top: 100%;
+		display: none;
+		flex-direction: column;
+		max-height: calc(100svh - 7.25rem);
+		border-top: 1px solid rgb(14 86 135 / 0.12);
+		background: var(--color-white);
+		box-shadow: var(--shadow-card-lg);
+	}
+
+	.project-sidebar-panel.is-open {
+		display: flex;
+	}
+
+	.project-sidebar-list {
+		flex: 1;
+		min-height: 0;
+		padding: 0.5rem 0.75rem 2rem;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		scrollbar-width: thin;
+	}
+
+	.project-sidebar-list [role='group'] > p {
+		display: flex;
+		gap: 0.5rem;
+		align-items: center;
+		padding: 1.125rem 0.75rem 0.375rem;
+		font-family: var(--font-display);
+		font-size: 0.875rem;
+		font-weight: 700;
+	}
+
+	.project-sidebar-list a {
+		display: block;
+		padding: 0.625rem 0.75rem;
+		border-radius: 0.75rem;
+		font-size: 0.9375rem;
+		line-height: 1.35;
+		color: var(--color-ink-700);
+	}
+
+	.project-sidebar-list a:hover {
+		background: var(--color-ocean-50);
+		color: var(--color-ink-900);
+	}
+
+	.project-sidebar-list a[aria-current='page'] {
+		background: var(--art-ground, var(--color-ocean-700));
+		font-weight: 600;
+		color: var(--art-text, var(--color-white));
+	}
+
+	@media (min-width: 80rem) {
+		.project-layout {
+			--page: calc(100vw - 18rem);
+
+			display: grid;
+			grid-template-columns: 18rem minmax(0, 1fr);
+		}
+
+		.project-sidebar {
+			align-self: start;
+			height: calc(100svh - 4.25rem);
+			border-right: 1px solid rgb(14 86 135 / 0.12);
+			border-bottom: 0;
+		}
+
+		.project-sidebar-toggle {
+			display: none;
+		}
+
+		.project-sidebar-panel {
+			position: static;
+			display: flex;
+			height: 100%;
+			max-height: none;
+			border-top: 0;
+			box-shadow: none;
+		}
+
+		.project-sidebar-list a {
+			padding-block: 0.4375rem;
+			font-size: 0.875rem;
+		}
+	}
+
 	/* ---------- project diagrams ---------- */
 
 	/* Colours come from the project's theme. On white, cards take a pale tint. */
