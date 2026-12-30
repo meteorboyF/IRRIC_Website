@@ -14,12 +14,13 @@ import { CtaBand } from '../components/CtaBand';
 import { Icon } from '../components/Icon';
 import { Lightbox } from '../components/Lightbox';
 import { ProjectCard } from '../components/ProjectCard';
+import { ProjectStory } from '../components/ProjectStory';
 import { ProjectImage } from '../components/ProjectImage';
 import { Reveal } from '../components/Reveal';
 import { SmartLink } from '../components/SmartLink';
 import { StatusTag } from '../components/StatusTag';
 import { NAV } from '../components/nav';
-import { img } from '../lib/img';
+import { hasImage, img, imageSize } from '../lib/img';
 import { seo } from '../lib/seo';
 import { NotFoundContent } from '../components/NotFoundContent';
 import type { Route } from './+types/project';
@@ -63,6 +64,9 @@ export default function ProjectDetail() {
 	// A second photograph from the same event, when there is one.
 	const insetPhoto = heroPhoto ? project.gallery?.find((photo) => photo.fit === 'cover' && photo.name !== heroPhoto.name) : undefined;
 
+	const logo = `projects/${project.slug}/logo`;
+	const [logoWidth, logoHeight] = hasImage(logo) ? imageSize(logo) : [0, 0];
+
 	const eyebrow = `${project.type}${project.dateLabel ? ` · ${project.dateLabel}` : ''}`;
 	const backLink = (
 		<Link to={NAV.projects.to} className={`inline-flex items-center gap-2 text-sm font-semibold ${project.theme ? 'underline-offset-4 hover:underline' : 'text-ocean-800 hover:text-ink-900'}`}>
@@ -90,11 +94,22 @@ export default function ProjectDetail() {
 			<section className="bg-paper py-16 lg:py-24">
 				<div className="container-page grid gap-12 lg:grid-cols-[0.75fr_1.25fr]">
 					<Reveal>
+						{logoWidth > 0 && (
+							<div className="card mb-6 grid min-h-36 place-items-center p-6">
+								<img src={img(logo)} width={logoWidth} height={logoHeight} alt={`${project.title} logo`} className="h-auto max-h-44 w-auto max-w-full" />
+							</div>
+						)}
 						<dl className="card grid gap-5 p-6">
 							<div>
 								<dt className="eyebrow">Type</dt>
 								<dd className="mt-1.5 font-semibold">{project.type}</dd>
 							</div>
+							{project.alsoKnownAs && (
+								<div className="border-t border-ink-900/8 pt-5">
+									<dt className="eyebrow">Also known as</dt>
+									<dd className="mt-1.5 font-semibold">{project.alsoKnownAs}</dd>
+								</div>
+							)}
 							{project.status && (
 								<div className="border-t border-ink-900/8 pt-5">
 									<dt className="eyebrow">Status</dt>
@@ -193,6 +208,8 @@ export default function ProjectDetail() {
 					</Reveal>
 				</div>
 			</section>
+
+			{project.theme && <ProjectStory slug={project.slug} theme={project.theme} />}
 
 			{papers.length > 0 && (
 				<section className="border-t border-ink-900/8 bg-white py-16 lg:py-24" aria-labelledby="papers-heading">

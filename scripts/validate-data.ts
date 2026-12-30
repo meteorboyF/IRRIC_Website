@@ -18,6 +18,9 @@ import { acceptedPatents, filedPatents } from '../src/data/patents.ts';
 import { publications } from '../src/data/publications.ts';
 import { themeById } from '../src/data/themes.ts';
 import { projects } from '../src/data/projects.ts';
+import { diagrams } from '../src/data/project-diagrams.ts';
+import { projectDetails } from '../src/data/project-details.ts';
+import { diagramIcons } from '../src/components/diagrams/icons.ts';
 import type { ImageRef } from '../src/data/types.ts';
 import { vacancies } from '../src/data/vacancies.ts';
 import { safeUrl } from '../src/lib/safeUrl.ts';
@@ -75,6 +78,24 @@ for (const project of projects) {
 		if (!link.label.trim()) fail(where, 'link without a label');
 	}
 	if (project.image === undefined && project.gallery?.length) fail(where, 'gallery without a cover image');
+}
+
+// ---- project details and diagrams ----
+for (const slug of new Set([...Object.keys(projectDetails), ...Object.keys(diagrams), ...projects.filter((p) => p.theme).map((p) => p.slug)])) {
+	const where = `details ${slug}`;
+	const detail = projectDetails[slug];
+	const drawn = diagrams[slug];
+	if (!projects.some((project) => project.slug === slug && project.theme)) fail(where, 'has no research project');
+	if (!detail || !drawn) {
+		fail(where, 'needs both a written detail and diagrams');
+		continue;
+	}
+	if (drawn.length < 2 || Boolean(detail.change) !== drawn.length > 2) fail(where, 'text and diagrams do not match');
+	checkText(where, [detail.problem, detail.solution, detail.change, ...(detail.technology ?? []).map((item) => item.detail)]);
+	for (const diagram of drawn) {
+		if (!diagram.kind.startsWith('peak') && diagram.cells.length < 2) fail(where, `diagram "${diagram.title}" is empty`);
+		for (const cell of diagram.cells) if (cell.icon && !diagramIcons[cell.icon]) fail(where, `unknown icon ${cell.icon}`);
+	}
 }
 
 // ---- vacancies ----

@@ -28,7 +28,7 @@ const themeCount = (id: ThemeId) => projects.filter((project) => project.theme =
 
 function matches(project: Project, query: string): boolean {
 	if (!query) return true;
-	const haystack = [project.title, project.tagline, project.type, project.summary, project.dateLabel, themes.find((theme) => theme.id === project.theme)?.label, ...(project.funding ?? []).map((grant) => grant.funder), ...(project.areas ?? []), ...(project.partners ?? [])].filter(Boolean).join(' ').toLocaleLowerCase('en-GB');
+	const haystack = [project.title, project.alsoKnownAs, project.tagline, project.type, project.summary, project.dateLabel, themes.find((theme) => theme.id === project.theme)?.label, ...(project.funding ?? []).map((grant) => grant.funder), ...(project.areas ?? []), ...(project.partners ?? [])].filter(Boolean).join(' ').toLocaleLowerCase('en-GB');
 	return query
 		.toLocaleLowerCase('en-GB')
 		.split(/\s+/)

@@ -965,5 +965,37 @@
 	"partners/brainco": [
 		365,
 		107
+	],
+	"projects/mindwave-analytics/logo": [
+		640,
+		187
+	],
+	"projects/deep-depression/logo": [
+		134,
+		64
+	],
+	"projects/prescription-audit-system/logo": [
+		417,
+		400
+	],
+	"projects/symptom-checker/logo": [
+		481,
+		400
+	],
+	"projects/susastho-ai/logo": [
+		116,
+		42
+	],
+	"projects/nutritiongpt/logo": [
+		252,
+		56
+	],
+	"projects/cmed/logo": [
+		170,
+		42
+	],
+	"projects/autism-barta/logo": [
+		160,
+		36
 	]
 }

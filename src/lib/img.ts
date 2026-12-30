@@ -11,6 +11,9 @@ export function img(name: string, variant?: 'sm'): string {
 type Size = [width: number, height: number, smallWidth?: number];
 const sizes = rawSizes as unknown as Record<string, Size>;
 
+/** Whether an optimised image exists under this name. */
+export const hasImage = (name: string): boolean => name in sizes;
+
 /** Intrinsic [width, height] of the full-size file. */
 export function imageSize(name: string): [number, number] {
 	const size = sizes[name];

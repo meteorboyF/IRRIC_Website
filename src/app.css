@@ -814,6 +814,397 @@
 		outline-color: var(--art-text);
 	}
 
+	/* ---------- project diagrams ---------- */
+
+	/* Colours come from the project's theme. On white, cards take a pale tint. */
+	.diagram {
+		--d-card: color-mix(in srgb, var(--art-ground) 9%, white);
+		--d-text: var(--color-ink-900);
+		--d-note: var(--color-ink-700);
+		--d-dot: color-mix(in srgb, var(--art-ground) 55%, var(--color-ink-900));
+		--d-icon-ground: var(--art-ground);
+		--d-icon: var(--art-text);
+		--d-gap: 2.75rem;
+	}
+
+	/* The palest grounds need a stronger tint to show on white. */
+	:is(.theme-assistive, .theme-society) .diagram {
+		--d-card: color-mix(in srgb, var(--art-ground) 34%, white);
+	}
+
+	:is(.theme-assistive, .theme-society) .diagram-on-ground,
+	.diagram-on-ground {
+		--d-card: transparent;
+		--d-text: var(--art-text);
+		--d-note: var(--art-text);
+		--d-dot: var(--art-text);
+		--d-icon-ground: var(--art-text);
+		--d-icon: var(--art-ground);
+	}
+
+	/* Pale and orange grounds carry dark text, so their icons sit on it in white. */
+	.theme-language .diagram-on-ground,
+	.theme-assistive .diagram-on-ground,
+	.theme-society .diagram-on-ground {
+		--d-icon: var(--color-white);
+	}
+
+	.diagram-icon {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 4.5rem;
+		height: 4.5rem;
+		border-radius: 9999px;
+		background: var(--d-icon-ground);
+		color: var(--d-icon);
+	}
+
+	.diagram-icon svg {
+		width: 2.25rem;
+		height: 2.25rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.6;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.diagram-label {
+		font-family: var(--font-display);
+		font-size: 1.375rem;
+		font-weight: 700;
+		line-height: 1.2;
+		color: var(--d-text);
+		text-wrap: balance;
+	}
+
+	.diagram-note {
+		margin-top: 0.375rem;
+		line-height: 1.5;
+		color: var(--d-note);
+	}
+
+	.diagram-card,
+	.diagram-branch li,
+	.diagram-moments li,
+	.diagram-parts li,
+	.diagram-compare li {
+		display: flex;
+		gap: 1.25rem;
+		align-items: center;
+		padding: 1.5rem;
+		border-radius: 1.5rem;
+		background: var(--d-card);
+	}
+
+	/* Dotted joins, in the same dots as the project artwork. */
+	.diagram-row li,
+	.diagram-branch li {
+		position: relative;
+	}
+
+	.diagram-row li + li::before,
+	.diagram-branch li::before,
+	.diagram-barriers::before {
+		content: '';
+		position: absolute;
+		background: radial-gradient(circle, var(--d-dot) 2px, transparent 2.5px) center / 9px 9px;
+	}
+
+	.diagram-row {
+		display: grid;
+		gap: var(--d-gap);
+	}
+
+	/* Stacked: the join runs down, under the icon. */
+	.diagram-row li + li::before {
+		top: calc(var(--d-gap) * -1 + 0.4rem);
+		left: 3.5rem;
+		width: 9px;
+		height: calc(var(--d-gap) - 0.8rem);
+	}
+
+	.diagram-steps li {
+		display: flex;
+		gap: 1.25rem;
+		align-items: center;
+	}
+
+	.diagram-steps li + li::before {
+		left: 2rem;
+	}
+
+	/* The last part is the sum of the others; a story's last moment is its worst. */
+	.diagram-parts li:last-child,
+	.diagram-moments li:last-child,
+	.diagram-compare li:last-child,
+	.diagram-ranked li:last-child {
+		--d-card: var(--art-ground);
+		--d-text: var(--art-text);
+		--d-note: var(--art-text);
+		--d-icon-ground: var(--art-text);
+		--d-icon: var(--art-ground);
+	}
+
+	:is(.theme-language, .theme-assistive, .theme-society) :is(.diagram-parts, .diagram-moments, .diagram-compare, .diagram-ranked) li:last-child {
+		--d-icon: var(--color-white);
+	}
+
+	.diagram-moments li:nth-child(2),
+	.diagram-ranked li:nth-child(2) {
+		--d-card: color-mix(in srgb, var(--art-ground) 24%, white);
+		--d-note: var(--color-ink-800);
+	}
+
+	:is(.theme-assistive, .theme-society) :is(.diagram-moments, .diagram-ranked) li:nth-child(2) {
+		--d-card: color-mix(in srgb, var(--art-ground) 62%, white);
+	}
+
+	.diagram-gap,
+	.diagram-branch {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.diagram-barriers {
+		position: relative;
+		display: grid;
+		gap: 0.75rem;
+		justify-items: center;
+		align-content: center;
+		padding-block: 1rem;
+	}
+
+	.diagram-barriers::before {
+		top: -1.1rem;
+		bottom: -1.1rem;
+		left: calc(50% - 4.5px);
+		width: 9px;
+	}
+
+	.diagram-barriers li {
+		position: relative;
+		padding: 0.625rem 1.25rem;
+		border-radius: 9999px;
+		background: var(--color-ink-900);
+		font-weight: 600;
+		text-align: center;
+		color: var(--color-white);
+	}
+
+	.diagram-branch ul {
+		display: grid;
+		gap: 1rem;
+		padding-left: 2.25rem;
+	}
+
+	.diagram-branch li {
+		padding: 1.125rem 1.5rem;
+	}
+
+	.diagram-branch li .diagram-icon {
+		width: 3.25rem;
+		height: 3.25rem;
+	}
+
+	.diagram-branch li .diagram-icon svg {
+		width: 1.625rem;
+		height: 1.625rem;
+	}
+
+	.diagram-branch li .diagram-label {
+		font-size: 1.1875rem;
+	}
+
+	.diagram-branch li::before {
+		top: calc(50% - 4.5px);
+		left: -1.875rem;
+		width: 1.5rem;
+		height: 9px;
+	}
+
+	.diagram-compare {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.diagram-compare li {
+		padding: 2rem 1.5rem;
+	}
+
+	.diagram-peak {
+		padding: 1.5rem;
+		border-radius: 1.5rem;
+		background: var(--d-card);
+	}
+
+	.diagram-peak svg {
+		width: 100%;
+		max-height: 26rem;
+	}
+
+	.diagram-peak path {
+		fill: none;
+		stroke-width: 5;
+		stroke-linecap: round;
+	}
+
+	.diagram-peak text {
+		font-family: var(--font-display);
+		font-size: 19px;
+		font-weight: 600;
+		fill: var(--color-ink-900);
+	}
+
+	.diagram-peak .peak-supply {
+		stroke: var(--color-ink-900);
+		stroke-width: 3;
+		stroke-dasharray: 0 9;
+	}
+
+	.diagram-peak .peak-demand {
+		stroke: var(--color-ocean-700);
+	}
+
+	.diagram-peak .peak-before {
+		stroke: var(--color-ink-400);
+		stroke-width: 3;
+		stroke-dasharray: 2 9;
+	}
+
+	.diagram-peak .peak-cut {
+		fill: var(--color-ember-400);
+	}
+
+	@media (min-width: 48rem) {
+		.diagram-compare {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.diagram-compare li {
+			flex-direction: column;
+			align-items: flex-start;
+			justify-content: space-between;
+			gap: 2.5rem;
+			min-height: 17rem;
+			padding: 2rem;
+		}
+
+		.diagram-compare .diagram-label {
+			font-size: 1.875rem;
+		}
+
+		.diagram-compare .diagram-note {
+			font-size: 1.125rem;
+		}
+
+		.diagram-branch {
+			grid-template-columns: 0.8fr 1.2fr;
+			gap: 1.5rem;
+		}
+
+		.diagram-branch > .diagram-card,
+		.diagram-gap > .diagram-card {
+			flex-direction: column;
+			align-items: flex-start;
+			justify-content: space-between;
+			gap: 2.5rem;
+			min-height: 15rem;
+			padding: 2rem;
+		}
+
+		.diagram-gap {
+			grid-template-columns: 1fr 1.1fr 1fr;
+			gap: 0;
+		}
+
+		.diagram-barriers {
+			padding-inline: 1.5rem;
+		}
+
+		/* The join runs across, and the barriers sit on it. */
+		.diagram-barriers::before {
+			top: calc(50% - 4.5px);
+			right: 0.5rem;
+			bottom: auto;
+			left: 0.5rem;
+			width: auto;
+			height: 9px;
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.diagram-row {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.diagram-row.diagram-four {
+			grid-template-columns: repeat(4, 1fr);
+		}
+
+		.diagram-row li {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		.diagram-moments li,
+		.diagram-parts li {
+			justify-content: space-between;
+			gap: 2.5rem;
+			min-height: 15rem;
+			padding: 1.75rem;
+		}
+
+		.diagram-moments li + li::before,
+		.diagram-parts li + li::before {
+			top: 50%;
+			left: calc(var(--d-gap) * -1 + 0.4rem);
+			width: calc(var(--d-gap) - 0.8rem);
+			height: 9px;
+		}
+
+		.diagram-steps li + li::before {
+			top: 1.95rem;
+			left: calc(var(--d-gap) * -1 - 100% + 5.25rem);
+			width: calc(100% + var(--d-gap) - 6rem);
+			height: 9px;
+		}
+	}
+
+	.technology-list {
+		display: grid;
+	}
+
+	.technology-list > div {
+		display: grid;
+		gap: 0.25rem 2rem;
+		padding-block: 1.25rem;
+		border-top: 1px solid rgb(3 16 30 / 0.12);
+	}
+
+	.technology-list > div:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.technology-list dt {
+		font-family: var(--font-display);
+		font-size: 1.125rem;
+		font-weight: 700;
+	}
+
+	.technology-list dd {
+		line-height: 1.6;
+		color: var(--color-ink-700);
+	}
+
+	@media (min-width: 40rem) {
+		.technology-list > div {
+			grid-template-columns: 0.8fr 1.2fr;
+		}
+	}
+
 	/* A small dot in the theme's ground colour, used beside theme names. */
 	.theme-dot {
 		flex: none;

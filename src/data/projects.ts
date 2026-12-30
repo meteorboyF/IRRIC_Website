@@ -11,6 +11,8 @@ import type { ImageRef, Project } from './types.ts';
 
 const WEB = 'https://iriic.uiu.ac.bd';
 /** Prof. Mamun's curriculum vitae (2026), "Research and Development Projects" and "Research Grants". */
+/** One-page slides IRIIC prepared for each project. */
+const SLIDES = 'IRIIC project slides (2026)';
 const CV = 'Prof. Khondaker A. Mamun, curriculum vitae (2026)';
 const FB = 'https://www.facebook.com/profile.php?id=61555389324566';
 
@@ -232,6 +234,7 @@ export const projects: Project[] = [
 	{
 		slug: 'ai-reception',
 		title: 'AI Reception',
+		alsoKnownAs: 'Smart Receptionist',
 		tagline: 'A Bengali-speaking reception assistant',
 		type: 'Research and innovation',
 		theme: 'language',
@@ -330,6 +333,7 @@ export const projects: Project[] = [
 	{
 		slug: 'bolte-chai',
 		title: 'Bolte Chai',
+		alsoKnownAs: 'Bolte Chai+',
 		tagline: 'A communication app for non-verbal autistic children',
 		type: 'Research and innovation',
 		theme: 'assistive',
@@ -486,6 +490,7 @@ export const projects: Project[] = [
 	{
 		slug: 'symptom-checker',
 		title: 'Symptom Checker',
+		alsoKnownAs: 'SymptomSense',
 		tagline: 'Helping patients decide between a pharmacy and a doctor',
 		type: 'Research and innovation',
 		theme: 'health',
@@ -511,6 +516,7 @@ export const projects: Project[] = [
 	{
 		slug: 'prescription-audit-system',
 		title: 'Prescription Audit System',
+		alsoKnownAs: 'AIMed',
 		tagline: 'Automated checks for prescription errors',
 		type: 'Research and innovation',
 		theme: 'health',
@@ -562,6 +568,7 @@ export const projects: Project[] = [
 	{
 		slug: 'ckd',
 		title: 'CKD',
+		alsoKnownAs: 'iCKD',
 		tagline: 'Predicting chronic kidney disease before it advances',
 		type: 'Research and innovation',
 		theme: 'health',
@@ -774,6 +781,7 @@ export const projects: Project[] = [
 	{
 		slug: 'smart-nda',
 		title: 'Smart NDA',
+		alsoKnownAs: 'Tiny Tracker',
 		tagline: 'Screening for neurodevelopmental impairment from birth to five',
 		type: 'Research and innovation',
 		theme: 'assistive',
@@ -831,6 +839,141 @@ export const projects: Project[] = [
 		highlights: ['Uses one EEG channel, which keeps the hardware simple.', 'Machine learning interprets the signal.'],
 		links: [],
 		sources: [CV]
+	},
+	{
+		slug: 'neuropilot',
+		title: 'NeuroPilot',
+		tagline: 'Video lessons that notice when attention drops',
+		type: 'Research and innovation',
+		theme: 'neuro',
+		status: null,
+		areas: ['Artificial intelligence', 'Brain–computer interface', 'Generative AI'],
+		sortKey: 0,
+		summary:
+			'NeuroPilot is a learning system that follows a student’s attention during a video lesson with brain signals and gaze. When focus drops it pauses the video, asks a question about the lesson and carries on once the student is back.',
+		highlights: ['Estimates attention from EEG and eye gaze.', 'Pauses a lesson and asks a question written by a language model.', 'Shows which parts of a lesson hold attention.'],
+		links: [],
+		sources: [SLIDES]
+	},
+	{
+		slug: 'content-attractiveness',
+		title: 'Content attractiveness',
+		tagline: 'Measuring what makes a lesson hold its class',
+		type: 'Research and innovation',
+		theme: 'neuro',
+		status: null,
+		areas: ['Artificial intelligence', 'Brain–computer interface'],
+		sortKey: 0,
+		summary:
+			'This study looks at what makes educational content attractive to the people learning from it. It combines brain activity, eye tracking, facial expression and pulse to show which parts of a lesson work and which need improving.',
+		highlights: ['Studies thinking, seeing and feeling together.', 'Uses EEG, eye tracking, facial expression and pulse.', 'Meant to give teachers and content makers specific points to improve.'],
+		links: [],
+		sources: [SLIDES]
+	},
+	{
+		slug: 'mental-health-ai',
+		title: 'Mental Health AI',
+		tagline: 'A first conversation about mental health, in Bangla or English',
+		type: 'Research and innovation',
+		theme: 'language',
+		status: null,
+		areas: ['Artificial intelligence', 'Generative AI'],
+		sortKey: 0,
+		summary:
+			'Mental Health AI is designed as a private first step for people who find it hard to ask for help. A chat service that understands Bangla, English and a mix of both checks how much support someone needs and guides them to a suitable next step, with clinicians involved.',
+		highlights: ['Understands messages that mix Bangla and English.', 'Guides people to self-help, counselling or urgent referral.', 'Clinicians stay involved in reviewing the system.'],
+		links: [],
+		sources: [SLIDES]
+	},
+	{
+		slug: 'deception-detection',
+		title: 'Deception detection research',
+		tagline: 'What brain, eye and voice signals can and cannot show',
+		type: 'Research and innovation',
+		theme: 'neuro',
+		status: null,
+		areas: ['Artificial intelligence', 'Brain–computer interface'],
+		sortKey: 0,
+		summary:
+			'This research studies whether brain signals, eye movements, voice and video carry useful information about deception when they are analysed together. It is exploratory: a signal is not proof, and the judgement stays with people.',
+		highlights: ['Combines single-channel EEG, eye tracking, audio and video.', 'Studies the signals together instead of one at a time.', 'Aims for fairer, evidence-led questioning that respects people’s rights.'],
+		links: [],
+		sources: [SLIDES]
+	},
+	{
+		slug: 'prescriptiongpt',
+		title: 'PrescriptionGPT',
+		tagline: 'Prescriptions explained in plain Bangla or English',
+		type: 'Research and innovation',
+		theme: 'language',
+		status: null,
+		areas: ['Artificial intelligence', 'Generative AI'],
+		sortKey: 0,
+		summary:
+			'PrescriptionGPT is a proposed assistant for patients. It would read a photo of a printed or handwritten prescription, check for risky combinations of medicines and explain the instructions in plain Bangla or English.',
+		highlights: ['Reads printed and handwritten prescriptions in mixed languages.', 'Checks for medicines that should not be combined.', 'Answers patients’ questions in Bangla or English.'],
+		links: [],
+		sources: [SLIDES]
+	},
+	{
+		slug: 'nutritiongpt',
+		title: 'NutritionGPT',
+		tagline: 'Nutrition advice built around familiar meals',
+		type: 'Research and innovation',
+		theme: 'health',
+		status: null,
+		areas: ['Artificial intelligence', 'Generative AI'],
+		sortKey: 0,
+		summary:
+			'NutritionGPT is a proposed nutrition assistant for Bangladesh. It would look at what a person already eats, find what is missing and suggest meals that are familiar and easy to buy, then help them follow their progress.',
+		highlights: ['Starts from local foods and everyday meals.', 'Suggestions fitted to a person’s own needs.', 'Guidance and progress tracking through a chatbot.'],
+		links: [],
+		sources: [SLIDES]
+	},
+	{
+		slug: 'smart-governance-kiosk',
+		title: 'Smart governance kiosk',
+		tagline: 'Public services people can ask for by speaking',
+		type: 'Research and innovation',
+		theme: 'language',
+		status: null,
+		areas: ['Artificial intelligence', 'Generative AI'],
+		sortKey: 0,
+		summary:
+			'The smart governance kiosk is a concept for public offices. People would say what they need in their own dialect, confirm their identity with their national ID and have their words turned into a completed form.',
+		highlights: ['Designed for Bangla, English and regional dialects.', 'Turns speech into completed official forms.', 'Explains circulars in simple language and helps to draft complaints.'],
+		links: [],
+		sources: [SLIDES]
+	},
+	{
+		slug: 'islamicgpt',
+		title: 'IslamicGPT',
+		tagline: 'Answers with their Quran and Hadith sources shown',
+		type: 'Research and innovation',
+		theme: 'language',
+		status: null,
+		areas: ['Artificial intelligence', 'Generative AI'],
+		sortKey: 0,
+		summary:
+			'IslamicGPT answers religious questions by searching the Quran and Hadith and showing the passages behind each answer, so that readers can check the sources for themselves.',
+		highlights: ['Searches the Quran and Hadith for passages related to a question.', 'Shows a reference with every answer.', 'Helps people find sources; it does not take the place of a scholar.'],
+		links: [],
+		sources: [SLIDES]
+	},
+	{
+		slug: 'legalgpt',
+		title: 'LegalGPT',
+		tagline: 'Helping judges get through the paperwork of a case',
+		type: 'Research and innovation',
+		theme: 'language',
+		status: null,
+		areas: ['Artificial intelligence', 'Generative AI'],
+		sortKey: 0,
+		summary:
+			'LegalGPT is a concept for a legal assistant that summarises evidence, finds relevant laws and past cases, and prepares a structured first draft of a judgment. The decision always stays with the judge.',
+		highlights: ['Summarises the evidence in a case file.', 'Finds relevant laws and precedents.', 'Prepares a structured first draft for the judge to work from.'],
+		links: [],
+		sources: [SLIDES]
 	},
 	{
 		slug: 'fetal-health-monitoring',

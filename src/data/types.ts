@@ -51,6 +51,8 @@ export interface Funding {
 export interface Project {
 	slug: string;
 	title: string;
+	/** Another name the project goes by on IRIIC's own material. */
+	alsoKnownAs?: string;
 	/** One line under the title on cards. */
 	tagline: string;
 	type: ProjectType;
@@ -79,6 +81,30 @@ export interface Project {
 	/** Shown in the home page's featured strip, in data order. */
 	featured?: boolean;
 	sources: string[];
+}
+
+export type DiagramKind = 'gap' | 'hub' | 'moments' | 'steps' | 'compare' | 'routes' | 'parts' | 'peak' | 'peak-flat';
+
+export interface DiagramCell {
+	label: string;
+	note?: string;
+	/** Key in components/diagrams/icons.ts. */
+	icon?: string;
+}
+
+export interface DiagramData {
+	title: string;
+	kind: DiagramKind;
+	/** The order matters: the subject comes first, and a result comes last. */
+	cells: DiagramCell[];
+}
+
+export interface ProjectDetail {
+	problem: string;
+	solution: string;
+	/** Goes with the third diagram, where there is one. */
+	change?: string;
+	technology?: { name: string; detail: string }[];
 }
 
 export type VacancyType = 'Full-time' | 'Full-time, contractual' | 'Internship' | 'Full-time or internship' | 'Research engineer';

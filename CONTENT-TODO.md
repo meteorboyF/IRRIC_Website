@@ -162,3 +162,28 @@ To add one, edit `src/data/publications.ts`.
 - The 24 papers marked "under review" are not listed. Add each when it is accepted.
 - Grants show the funder and year, not the amount. Confirm before publishing amounts.
 - **Portfolio site:** it calls Prof. Mamun lead author of the *Nature Computational Science* paper. The publisher lists Rachel Adams first of 75 authors.
+
+## 10. Project details from the slides (December 2026)
+
+The problem, diagrams and technology on each research project page come from the one-page project slides and the project video kit.
+
+**Please confirm**
+
+- Public names. The pages keep the website name and show the slide name as "Also known as": Prescription Audit System (AIMed), Smart NDA (Tiny Tracker), CKD (iCKD), AI Reception (Smart Receptionist), Bolte Chai (Bolte Chai+), Symptom Checker (SymptomSense, from its poster).
+- "Deception detection research" is a working title for the slide called "lie detection".
+- The stage of the nine projects added from the slides: NeuroPilot, Content attractiveness, Mental Health AI, Deception detection research, PrescriptionGPT, NutritionGPT, Smart governance kiosk, IslamicGPT and LegalGPT. No status is shown. The text says "proposed", "concept" or "designed to" where the slides do not show a working system.
+- Whether the MindWave eye tracking and reaction-time tests are in use or planned.
+
+**Left out until there is a source**
+
+Accuracy, savings and reach figures that appear only on slides: AIMed, AIMScribe, PrescriptionGPT, Deep Depression, SuSastho.AI, Symptom Checker, IslamicGPT, LegalGPT, iPower, NeuroPilot and MindWave.
+
+**Logos**
+
+- In use: MindWave Analytics, AIMed, SymptomSense, NutritionGPT, CMED, Deep Depression, SuSastho.AI and Autism Barta. The last four are small files, so a larger original would look sharper.
+- Virtual Eye Doc has only a very small crop, so it is not shown. The other projects have no logo file.
+
+**Images**
+
+- Names, phone numbers and similar details in app screenshots are covered, and the child's photo in the Autism Barta screenshots is blurred.
+- Please confirm consent for the people shown on the Focus Mind and Deep Depression pages.
