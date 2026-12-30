@@ -62,7 +62,6 @@ export const projects: Project[] = [
 			{ label: 'Project page on iriic.uiu.ac.bd', url: `${WEB}/cmed/` },
 			{ label: 'Research paper (2016)', url: 'https://doi.org/10.1016/j.compeleceng.2016.02.005' }
 		],
-		featured: true,
 		sources: [`${WEB}/cmed/`, `${WEB}/about-us/`, `${WEB}/achievements/`, `${FB} (post on BMC Public Health paper)`]
 	},
 	{
@@ -99,7 +98,6 @@ export const projects: Project[] = [
 			'Diagram of SmartEndo linking self-screening, the cloud, risk levels and referral'
 		]),
 		links: [{ label: 'Project page on iriic.uiu.ac.bd', url: `${WEB}/smartendo/` }],
-		featured: true,
 		sources: [`${WEB}/smartendo/`, `${WEB}/mou-between-iriicuiu-and-esb-incepta-pharmaceuticals-ltd-2/`, `${WEB}/team-nurix-team-smartendo-becomes-the-champion-of-the-inaugural-harvard-hsil-hackathon-2025/`, `${FB} (BEAR Summit, Addis Ababa posts)`]
 	},
 	{
@@ -139,7 +137,6 @@ export const projects: Project[] = [
 			{ label: 'Project page on iriic.uiu.ac.bd', url: `${WEB}/susastho-ai/` },
 			{ label: 'The Daily Star: Africa’s AI movement and what Bangladesh can learn', url: 'https://www.thedailystar.net/next-step/news/africas-ai-movement-and-what-bangladesh-can-learn-3904761' }
 		],
-		featured: true,
 		sources: [`${WEB}/susastho-ai/`, `${WEB}/susastho-ai-bangla-gpt-offers-teen-health-solutions/`, 'https://www.thedailystar.net/next-step/news/africas-ai-movement-and-what-bangladesh-can-learn-3904761', `${WEB}/world-bank-delegation-visits-iriic-at-uiu-to-explore-innovation-and-entrepreneurship-in-bangladesh/`]
 	},
 	{
@@ -171,7 +168,6 @@ export const projects: Project[] = [
 			{ label: 'Project page on iriic.uiu.ac.bd', url: `${WEB}/aimscribe/` },
 			{ label: 'Open roles on this project', url: '/careers/' }
 		],
-		featured: true,
 		sources: [`${WEB}/aimscribe/`, `${FB} (AIMScribe co-design workshop post)`, 'https://www.uiu.ac.bd/career/']
 	},
 	{
@@ -228,7 +224,6 @@ export const projects: Project[] = [
 			{ label: 'Project page on iriic.uiu.ac.bd', url: `${WEB}/mindwave-analytics/` },
 			{ label: 'Research paper (2023)', url: 'https://doi.org/10.1007/978-981-19-8032-9_3' }
 		],
-		featured: true,
 		sources: [`${WEB}/mindwave-analytics/`, `${WEB}/world-bank-delegation-visits-iriic-at-uiu-to-explore-innovation-and-entrepreneurship-in-bangladesh/`]
 	},
 	{
@@ -262,7 +257,6 @@ export const projects: Project[] = [
 			'Workflow of AI Reception: face recognition, speech recognition, conversation agent and text to speech'
 		]),
 		links: [{ label: 'Project page on iriic.uiu.ac.bd', url: `${WEB}/ai-reception/` }],
-		featured: true,
 		sources: [`${WEB}/ai-reception/`, `${WEB}/achievements/`, `${WEB}/world-bank-delegation-visits-iriic-at-uiu-to-explore-innovation-and-entrepreneurship-in-bangladesh/`]
 	},
 	{
@@ -1104,7 +1098,6 @@ export const projects: Project[] = [
 			{ label: 'New Age: UIU holds HSIL Hackathon 2026', url: 'https://www.newagebd.net/post/campus-bites/297361/uiu-holds-hsil-hackathon-2026' },
 			{ label: 'Hackathon page on iriic.uiu.ac.bd', url: `${WEB}/harvard-hsil-hackthon-2026/` }
 		],
-		featured: true,
 		sources: [`${WEB}/harvard-hsil-hackthon-2026/`, `${WEB}/selected-participants-list-hsil-2026/`, 'https://www.newagebd.net/post/campus-bites/297361/uiu-holds-hsil-hackathon-2026', `${FB} (HSIL 2026 posts)`]
 	},
 	{
@@ -1143,7 +1136,6 @@ export const projects: Project[] = [
 			{ label: 'The Daily Star: winners honoured at IRIIC', url: 'https://www.thedailystar.net/campus/noticeboard/news/winners-honoured-iriic-uiu-the-dhaka-hub-the-harvard-hsil-hackathon-2025-3875666' },
 			{ label: 'Hackathon page on iriic.uiu.ac.bd', url: `${WEB}/harvard-hsil-hackthon-2025/` }
 		],
-		featured: true,
 		sources: [`${WEB}/harvard-hsil-hackthon-2025/`, `${WEB}/team-nurix-team-smartendo-becomes-the-champion-of-the-inaugural-harvard-hsil-hackathon-2025/`, 'https://www.tbsnews.net/economy/corporates/uiu-became-first-ever-bangladesh-hub-harvard-hsil-hackathon-2025-1090151', `${FB} (HSIL 2025 posts)`]
 	},
 	{
@@ -1194,7 +1186,6 @@ export const projects: Project[] = [
 			{ label: 'The Business Standard: startup innovation cohort starts at UIU', url: 'https://www.tbsnews.net/economy/corporates/startup-innovation-cohort-starts-all-universities-uiu-944181' },
 			{ label: 'University Innovation Hub', url: 'https://uihp.org/' }
 		],
-		featured: true,
 		sources: ['https://www.tbsnews.net/economy/corporates/startup-innovation-cohort-starts-all-universities-uiu-944181', `${WEB}/final-pitch-day-of-launchpad-by-uihpuiu-showcases-bangladeshs-emerging-startup-talent/`]
 	},
 	{

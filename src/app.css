@@ -1587,7 +1587,23 @@
 		transform: scale(1);
 	}
 
-	/* The changing word and caption: a short rise with a blur. */
+	/* A line of the headline; the mark moves to the one on show. */
+	.hero-stage {
+		font: inherit;
+		letter-spacing: inherit;
+		cursor: pointer;
+		transition: color 0.2s ease;
+	}
+
+	.hero-stage:hover {
+		color: var(--color-ocean-700);
+	}
+
+	.hero-stage.mark::after {
+		animation-delay: 0s;
+	}
+
+	/* The changing caption: a short rise with a blur. */
 	.word-swap {
 		display: inline-block;
 		animation: word-swap 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;

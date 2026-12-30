@@ -78,8 +78,6 @@ export interface Project {
 	image?: ImageRef;
 	gallery?: ImageRef[];
 	links: LinkRef[];
-	/** Shown in the home page's featured strip, in data order. */
-	featured?: boolean;
 	sources: string[];
 }
 

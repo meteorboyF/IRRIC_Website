@@ -7,9 +7,8 @@ import { prefersReducedMotion } from '../lib/motion';
 import { useHydrated } from '../hooks/useHydrated';
 
 interface Slide {
-	/** Completes the headline "From the lab to …". */
-	word: string;
-	kicker: string;
+	/** One of the four parts of IRIIC's name: a line of the headline. */
+	stage: string;
 	text: string;
 	icon: IconName;
 	photo: string;
@@ -19,18 +18,16 @@ interface Slide {
 	linkLabel: string;
 }
 
-/** Each slide is a different side of IRIIC's work, with a photo from that work. */
+/** The four parts of IRIIC's name, in order, each with a photo from that work. */
 const SLIDES: [Slide, ...Slide[]] = [
-	{ word: 'life', kicker: 'Research', text: 'AI, digital health and brain–computer interface research', icon: 'flask', photo: 'projects/aston-university-visit-2025/cover', alt: 'Visitors looking at research project posters in the IRIIC hub', slug: 'aston-university-visit-2025', linkLabel: 'Aston University visit' },
-	{ word: 'the clinic', kicker: 'Digital health', text: 'AI screening brought to future doctors and nurses', icon: 'users', photo: 'projects/endometriosis-ai-workshop-2025/2', alt: 'A full hall of medical and nursing students at the endometriosis and AI workshop', slug: 'endometriosis-ai-workshop-2025', linkLabel: 'Endometriosis and AI workshop' },
-	{ word: 'the market', kicker: 'Incubation', text: 'LaunchPad startup cohorts open to every university', icon: 'rocket', photo: 'projects/launchpad-cycle-1/cover', alt: 'LaunchPad finalists, mentors and judges in a group photo on stage', slug: 'launchpad-cycle-1', linkLabel: 'LaunchPad, cycle 1' },
-	{ word: 'industry', kicker: 'Training', text: 'Hands-on AI programmes for professionals', icon: 'school', photo: 'projects/ai-essentials-capital-markets-2025/2', alt: 'The training room during a session of the AI Essentials programme', slug: 'ai-essentials-capital-markets-2025', linkLabel: 'AI Essentials training' },
-	{ word: 'the world', kicker: 'Hackathons', text: 'Bangladesh’s hub for Harvard’s global health systems hackathon', icon: 'trophy', photo: 'projects/harvard-hsil-hackathon-2025/cover', alt: 'Hackathon participants working together at laptops at the IRIIC Dhaka hub', slug: 'harvard-hsil-hackathon-2025', linkLabel: 'Harvard HSIL Hackathon 2025' }
+	{ stage: 'Research', text: 'Studies in AI, digital health and brain–computer interfaces', icon: 'flask', photo: 'projects/aston-university-visit-2025/cover', alt: 'Visitors looking at research project posters in the IRIIC hub', slug: 'aston-university-visit-2025', linkLabel: 'Aston University visit' },
+	{ stage: 'Innovation', text: 'Teams turning health problems into working ideas', icon: 'chip', photo: 'projects/harvard-hsil-hackathon-2025/cover', alt: 'Hackathon participants working together at laptops at the IRIIC Dhaka hub', slug: 'harvard-hsil-hackathon-2025', linkLabel: 'Harvard HSIL Hackathon 2025' },
+	{ stage: 'Incubation', text: 'LaunchPad startup cohorts, with mentors and seed funding', icon: 'rocket', photo: 'projects/launchpad-cycle-1/cover', alt: 'LaunchPad finalists, mentors and judges in a group photo on stage', slug: 'launchpad-cycle-1', linkLabel: 'LaunchPad, cycle 1' },
+	{ stage: 'Commercialisation', text: 'Research taken to market, as CMED became CMED Health', icon: 'handshake', photo: 'projects/world-bank-delegation-2025/4', alt: 'World Bank delegation members looking at a phone with an IRIIC host', slug: 'world-bank-delegation-2025', linkLabel: 'World Bank delegation visit' }
 ];
 
 /** Keep in step with the .slide-progress animation duration in app.css. */
 const INTERVAL = 6500;
-const HEADLINE = `From the lab to ${SLIDES.map((slide) => slide.word).join(', ')}.`;
 
 function SlidePhoto({ slide, active, priority, sizes }: { slide: Slide; active: boolean; priority: boolean; sizes: string }) {
 	const [width, height] = imageSize(slide.photo);
@@ -38,8 +35,8 @@ function SlidePhoto({ slide, active, priority, sizes }: { slide: Slide; active: 
 }
 
 /**
- * Home hero: the headline's last word and the photo collage rotate together
- * through IRIIC's areas of work. Autoplay stops for reduced motion, on hover
+ * Home hero: the four parts of IRIIC's name are the headline. The current one
+ * is marked and the photo collage follows it; choosing a line shows its slide. Autoplay stops for reduced motion, on hover
  * or focus, while the tab is hidden, and whenever the reader pauses it.
  */
 export function HeroShowcase() {
@@ -99,22 +96,16 @@ export function HeroShowcase() {
 					<span className="h-2 w-2 rounded-full bg-ember-400" aria-hidden="true" />
 					United International University · Dhaka
 				</p>
-				<h1 id="hero-title" className="rise rise-2 mt-6 text-[clamp(2.9rem,7vw,5.5rem)] leading-[0.98] tracking-[-0.035em]">
-					<span className="sr-only">{HEADLINE}</span>
-					<span aria-hidden="true">
-						From the lab
-						<span className="block">
-							to{' '}
-							<span key={slide.word} className="mark word-swap">
-								{slide.word}
-							</span>
-							.
+				<h1 id="hero-title" className="rise rise-2 mt-6 text-[clamp(1.9rem,9.2vw,4.6rem)] leading-[1.08] tracking-[-0.035em] lg:text-[clamp(3rem,5vw,4.6rem)]">
+					{SLIDES.map((item, itemIndex) => (
+						<span key={item.stage} className="block">
+							<button type="button" onClick={() => go(itemIndex)} aria-current={itemIndex === index ? 'true' : undefined} className={`hero-stage ${itemIndex === index ? 'mark' : ''}`}>
+								{item.stage}
+							</button>{' '}
 						</span>
-					</span>
+					))}
 				</h1>
-				<p className="rise rise-3 mt-7 max-w-xl text-lg leading-relaxed text-ink-700 sm:text-xl">
-					IRIIC, the Institute of Research, Innovation, Incubation and Commercialization, brings UIU’s labs together with industry and government to turn AI, digital health and brain–computer interface research into tools people use and companies that last.
-				</p>
+				<p className="rise rise-3 mt-7 max-w-xl text-lg leading-relaxed text-ink-700 sm:text-xl">IRIIC takes ideas from UIU’s labs all the way to the people who need them, working with industry, government and universities abroad.</p>
 				<div className="rise rise-3 mt-9 flex flex-wrap gap-3">
 					<Link to={CTA.to} className="btn btn-cta">
 						{CTA.label}
@@ -140,7 +131,7 @@ export function HeroShowcase() {
 							<SlidePhoto key={item.photo} slide={item} active={itemIndex === index} priority={itemIndex === 0} sizes="(min-width: 1024px) 38vw, 84vw" />
 						))}
 						<div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink-950/80 via-ink-950/25 to-transparent" aria-hidden="true" />
-						<div className="absolute inset-x-0 bottom-0 flex items-end justify-end p-4 sm:p-5" role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${SLIDES.length}: ${slide.kicker}`}>
+						<div className="absolute inset-x-0 bottom-0 flex items-end justify-end p-4 sm:p-5" role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${SLIDES.length}: ${slide.stage}`}>
 							<Link to={`/projects/${slide.slug}/`} className="group inline-flex max-w-[70%] items-center gap-2 rounded-full bg-white/95 py-2 pr-2 pl-4 text-sm font-semibold text-ink-900 shadow-card backdrop-blur transition-colors hover:bg-white">
 								<span className="truncate">{slide.linkLabel}</span>
 								<span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ocean-700 text-white transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none">
@@ -154,7 +145,7 @@ export function HeroShowcase() {
 				{/* The next slide, as a framed inset that advances the carousel */}
 				<div className="absolute bottom-0 left-0 w-[46%] sm:w-[44%]">
 					<div className="absolute -bottom-3 -left-3 h-full w-full rounded-[1.75rem] bg-ember-300" aria-hidden="true" />
-					<button type="button" onClick={() => go(index + 1)} className="frame group relative block aspect-[4/3] w-full border-4 border-white shadow-card-lg" aria-label={`Next slide: ${next.kicker}`}>
+					<button type="button" onClick={() => go(index + 1)} className="frame group relative block aspect-[4/3] w-full border-4 border-white shadow-card-lg" aria-label={`Next slide: ${next.stage}`}>
 						{SLIDES.map((item, itemIndex) => (
 							<img key={item.photo} src={img(item.photo, 'sm')} alt="" width={imageSize(item.photo)[0]} height={imageSize(item.photo)[1]} loading="lazy" className={`slide-img absolute inset-0 h-full w-full object-cover ${itemIndex === (index + 1) % SLIDES.length ? 'is-active' : ''}`} />
 						))}
@@ -171,8 +162,8 @@ export function HeroShowcase() {
 					<span key={slide.icon} className="word-swap grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ember-100 text-ember-700 sm:h-10 sm:w-10">
 						<Icon name={slide.icon} className="h-5 w-5" />
 					</span>
-					<span key={slide.kicker} className="word-swap">
-						<span className="block font-display text-base leading-tight font-bold text-ink-900">{slide.kicker}</span>
+					<span key={slide.stage} className="word-swap">
+						<span className="block font-display text-base leading-tight font-bold text-ink-900">{slide.stage}</span>
 						<span className="mt-0.5 block text-sm leading-snug text-ink-600">{slide.text}</span>
 					</span>
 				</div>
@@ -182,7 +173,7 @@ export function HeroShowcase() {
 					<ol className="flex flex-1 gap-1.5" aria-label="Choose a slide">
 						{SLIDES.map((item, itemIndex) => (
 							<li key={item.photo} className="flex-1">
-								<button type="button" onClick={() => go(itemIndex)} className="group block w-full py-2" aria-label={`Slide ${itemIndex + 1}: ${item.kicker}`} aria-current={itemIndex === index ? 'true' : undefined}>
+								<button type="button" onClick={() => go(itemIndex)} className="group block w-full py-2" aria-label={`Slide ${itemIndex + 1}: ${item.stage}`} aria-current={itemIndex === index ? 'true' : undefined}>
 									<span className="block h-1 overflow-hidden rounded-full bg-ocean-700/15 transition-colors group-hover:bg-ocean-700/30">
 										<span key={itemIndex === index ? `on-${index}-${running}` : 'off'} className={`slide-progress block h-full rounded-full bg-ocean-700 ${itemIndex === index ? (running ? 'is-running' : 'is-done') : ''}`} />
 									</span>
